@@ -14,6 +14,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_DE",
     siteName: "Börnigen & Partners Steuerberater",
+    url: "/",
+    title: "Steuerberater für Unternehmer im Raum München | Börnigen & Partners",
+    description:
+      "Für Unternehmer im Raum München ab 500.000 € Umsatz: Weniger Steuern, weniger Papierkram. Kostenloses Erstgespräch in 20 Minuten.",
+    images: [{ url: "/img/og-image.jpg", width: 1200, height: 630, alt: "Petra und Jan Börnigen, Börnigen & Partners Steuerberater" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Steuerberater für Unternehmer im Raum München | Börnigen & Partners",
+    description:
+      "Für Unternehmer im Raum München ab 500.000 € Umsatz: Weniger Steuern, weniger Papierkram. Kostenloses Erstgespräch in 20 Minuten.",
+    images: ["/img/og-image.jpg"],
   },
   robots: { index: false, follow: false }, // Kampagnen-Landingpage
 };
