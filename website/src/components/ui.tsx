@@ -65,9 +65,9 @@ export function Lines({ children }: { children: string }) {
 
 export function Head({ title, sub, light, center, className = "" }: { title: string; sub?: React.ReactNode; light?: boolean; center?: boolean; className?: string }) {
   return (
-    <Reveal className={`${center ? "mx-auto max-w-3xl text-center" : "grid gap-5 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16"} ${className}`}>
+    <Reveal className={`${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${className}`}>
       <h2 className={`headline ${light ? "text-white" : "text-ink"}`}><Amp>{title}</Amp></h2>
-      {sub && <p className={`lede max-w-xl ${center ? "mx-auto mt-5" : ""} ${light ? "text-white/70" : "text-muted"}`}>{typeof sub === "string" ? <Lines>{sub}</Lines> : sub}</p>}
+      {sub && <p className={`lede max-w-2xl ${center ? "mx-auto mt-5" : "mt-4"} ${light ? "text-white/70" : "text-muted"}`}>{typeof sub === "string" ? <Lines>{sub}</Lines> : sub}</p>}
     </Reveal>
   );
 }
