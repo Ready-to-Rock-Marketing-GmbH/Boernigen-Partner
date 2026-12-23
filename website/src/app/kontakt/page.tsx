@@ -19,7 +19,7 @@ export default function Page() {
   const row = "group flex items-center gap-5 py-6 text-xl font-semibold tracking-[-0.02em] sm:text-2xl";
   return (
     <>
-      <section className="bg-paper pt-7 pb-18 sm:pb-28">
+      <section className="bg-moss-50 pt-7 pb-18 sm:pb-28">
         <Container>
           <Crumbs items={[["Kontakt", "/kontakt"]]} />
           <div className="mt-10 grid gap-12 lg:mt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
