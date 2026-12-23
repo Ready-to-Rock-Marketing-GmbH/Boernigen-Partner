@@ -1,13 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, Check, Plus } from "lucide-react";
 import { QUESTIONS, isDisqualified, type Answers } from "@/lib/funnel";
 import { AmpMark } from "./visuals/AmpMark";
 import { Failed, Field, Trap, check, focusFirst } from "./form";
 
-const CONSENT = "Ich habe die Datenschutzerklärung gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden.";
-const TIMES = ["Vormittags", "Mittags", "Nachmittags", "Egal"];
+const CONSENT = "Ich habe die Datenschutzerklärung gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.";
 const FIELDS = ["vorname", "nachname", "firma", "email", "telefon"];
 
 export function Funnel({ embedded }: { embedded?: boolean } = {}) {
@@ -74,7 +73,7 @@ export function Funnel({ embedded }: { embedded?: boolean } = {}) {
       const r = await fetch("/api/anfrage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ leadId: id.current, answers, hp_feld: fd.get("hp_feld"), nachricht: fd.get("nachricht"), consent: true, consentText: CONSENT, kontakt: Object.fromEntries([...FIELDS, "erreichbarkeit"].map((f) => [f, fd.get(f)])) }),
+        body: JSON.stringify({ leadId: id.current, answers, hp_feld: fd.get("hp_feld"), nachricht: fd.get("nachricht"), consent: true, consentText: CONSENT, kontakt: Object.fromEntries(FIELDS.map((f) => [f, fd.get(f)])) }),
       });
       setState(r.ok ? "done" : "fail");
     } catch {
@@ -129,29 +128,28 @@ export function Funnel({ embedded }: { embedded?: boolean } = {}) {
           {q.multi && <button type="button" onClick={() => setStep(step + 1)} className="mt-7 min-h-14 w-full rounded-full bg-red px-7 text-lg font-semibold text-white transition-colors hover:bg-red-600">{(answers[q.id] as string[] | undefined)?.length ? "Weiter" : "Überspringen"}</button>}
         </div>
       ) : (
-        <form onSubmit={submit} noValidate className="rise relative mt-9 space-y-6">
+        <form onSubmit={submit} noValidate className="rise relative mt-6 space-y-4 [&_input:not([type=checkbox])]:mt-1.5 [&_input:not([type=checkbox])]:min-h-12 [&_input:not([type=checkbox])]:py-2 [&_textarea]:mt-1.5 [&_textarea]:min-h-0 [&_textarea]:py-2.5">
           <Trap />
-          <div><h2 ref={head} tabIndex={-1} className="title outline-none sm:text-3xl">Das passt. Wie erreichen wir Sie?</h2><p className="mt-2 text-lg text-muted">Wir melden uns persönlich. Kein Newsletter, kein Callcenter.</p></div>
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div><h2 ref={head} tabIndex={-1} className="title outline-none">Das passt. Wie erreichen wir Sie?</h2><p className="mt-1.5 text-muted">Wir melden uns persönlich. Kein Newsletter, kein Callcenter.</p></div>
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Vorname" name="vorname" autoComplete="given-name" error={err.includes("vorname")} />
             <Field label="Nachname" name="nachname" autoComplete="family-name" error={err.includes("nachname")} />
           </div>
           <Field label="Unternehmen" name="firma" autoComplete="organization" error={err.includes("firma")} />
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="E-Mail" name="email" type="email" autoComplete="email" error={err.includes("email")} />
             <Field label="Telefon" name="telefon" type="tel" autoComplete="tel" error={err.includes("telefon")} />
           </div>
-          <fieldset>
-            <legend className="text-[0.95rem] font-semibold">Wann passt ein Anruf? <span className="font-normal text-muted">(freiwillig)</span></legend>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">{TIMES.map((t) => <label key={t} className="flex min-h-13 cursor-pointer items-center justify-center rounded-2xl bg-paper px-2 font-medium ring-1 ring-ink/15 ring-inset has-checked:bg-ink has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-red"><input type="radio" name="erreichbarkeit" value={t} className="sr-only" />{t}</label>)}</div>
-          </fieldset>
-          <Field label="Was sollten wir vorab wissen?" name="nachricht" textarea optional />
-          <label className="flex cursor-pointer gap-3 text-[0.95rem] leading-relaxed text-muted">
-            <input type="checkbox" name="datenschutz" id="f-datenschutz" aria-invalid={err.includes("datenschutz") || undefined} className="mt-0.5 size-5.5 shrink-0 accent-red aria-invalid:outline-2 aria-invalid:outline-red" />
-            <span>Ich habe die <Link href="/datenschutzerklaerung" target="_blank" className="underline">Datenschutzerklärung</Link> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden.</span>
+          <details className="group">
+            <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1.5 text-[0.95rem] font-semibold underline decoration-ink/25 underline-offset-4 [&::-webkit-details-marker]:hidden"><Plus className="size-4 text-red transition-transform group-open:rotate-45" aria-hidden />Nachricht hinzufügen <span className="font-normal text-muted">(freiwillig)</span></summary>
+            <div className="mt-2"><Field label="Was sollten wir vorab wissen?" name="nachricht" textarea rows={2} optional /></div>
+          </details>
+          <label className="flex cursor-pointer gap-3 text-sm leading-snug text-muted">
+            <input type="checkbox" name="datenschutz" id="f-datenschutz" aria-invalid={err.includes("datenschutz") || undefined} className="size-5 shrink-0 accent-red aria-invalid:outline-2 aria-invalid:outline-red" />
+            <span>Ich habe die <Link href="/datenschutzerklaerung" target="_blank" className="underline">Datenschutzerklärung</Link> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span>
           </label>
           {state === "fail" && <Failed />}
-          <button type="submit" disabled={state === "busy"} className="min-h-14 w-full rounded-full bg-red px-7 text-lg font-semibold text-white transition-colors hover:bg-red-600 disabled:opacity-60">{state === "busy" ? "Wird gesendet …" : "Erstgespräch anfragen"}</button>
+          <button type="submit" disabled={state === "busy"} className="min-h-13 w-full rounded-full bg-red px-7 text-lg font-semibold text-white transition-colors hover:bg-red-600 disabled:opacity-60">{state === "busy" ? "Wird gesendet …" : "Erstgespräch anfragen"}</button>
         </form>
       )}
     </div>
