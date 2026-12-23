@@ -54,7 +54,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="border-b border-line py-10 sm:py-14"><Container><Seals /></Container></section>
+      <section className="pt-10 sm:pt-14"><Container><Seals /></Container><Wortband className="mt-4 sm:mt-6" /></section>
 
       <Section>
         <Head title="Vom ersten Mitarbeiter bis zur Holding." sub="Jede Phase stellt andere Fragen. Wählen Sie, wo Ihr Unternehmen gerade steht." />
@@ -82,7 +82,6 @@ export default function Home() {
         <div className="mt-9"><TextLink href="/steuerberater-wechseln">So läuft der Wechsel ab</TextLink></div>
       </Section>
 
-      <Wortband className="bg-white" />
       <Section>
         <Head title="Steuerwissen, das man versteht." sub="Aktuelle Regeln, klare Antworten, mit Quellen. Geschrieben für Unternehmer." />
         <div className="m-swipe mt-10 grid gap-5 md:grid-cols-3 lg:mt-10">
