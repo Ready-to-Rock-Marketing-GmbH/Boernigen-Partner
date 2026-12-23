@@ -36,7 +36,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={serviceLd("Steuerberaterwechsel", "Begleitung beim Wechsel des Steuerberaters: Kündigung, Datenübernahme, Lohnkonten, Fristen und Vollmachten.", "/steuerberater-wechseln")} />
-      <LpHero crumbs={[["Steuerberater wechseln", "/steuerberater-wechseln"]]} lead="Kündigung, Datenumzug und Fristen übernehmen wir. In 20 Minuten wissen Sie, ob wir zu Ihrem Unternehmen passen." punkte={["Für Unternehmen ab 500.000 € Jahresumsatz", "Kostenlos und unverbindlich", "Wechsel zu jedem Monatsanfang möglich"]}
+      <LpHero person="beide" crumbs={[["Steuerberater wechseln", "/steuerberater-wechseln"]]} lead="Kündigung, Datenumzug und Fristen übernehmen wir. In 20 Minuten wissen Sie, ob wir zu Ihrem Unternehmen passen." punkte={["Für Unternehmen ab 500.000 € Jahresumsatz", "Kostenlos und unverbindlich", "Wechsel zu jedem Monatsanfang möglich"]}
         h1={<>Unzufrieden mit Ihrem Steuerberater?<br /><span className="text-white/60">Der Wechsel kostet Sie ein Gespräch <Amp>&</Amp> eine Unterschrift.</span></>} />
       <Section tone="paper">
         <Head title="Nicht unzufrieden. Nur rausgewachsen." sub="Ihr Unternehmen ist gewachsen, die Betreuung ist stehen geblieben. Drei Sätze, die wir in Erstgesprächen oft hören." />

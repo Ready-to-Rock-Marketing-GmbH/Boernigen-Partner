@@ -41,7 +41,7 @@ export default async function Page({ params }: PageProps<"/leistungen/[slug]">) 
   return (
     <>
       <JsonLd data={serviceLd(s.name, s.answer, `/leistungen/${s.slug}`)} />
-      <LpHero crumbs={[["Leistungen", "/leistungen"], [s.name, `/leistungen/${s.slug}`]]} h1={<Amp>{s.h1}</Amp>} lead={s.lead} />
+      <LpHero crumbs={[["Leistungen", "/leistungen"], [s.name, `/leistungen/${s.slug}`]]} h1={<Amp>{s.h1}</Amp>} lead={s.lead} person={petra ? "petra" : "jan"} />
 
       {/* Vorher / nachher */}
       <section className="bg-paper py-14 sm:py-20">
