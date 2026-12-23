@@ -32,8 +32,8 @@ export function StickyCta() {
 
   if (off) return null;
   return (
-    <div inert={!show} className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ease-out-expo md:hidden ${show ? "" : "translate-y-full"}`}>
-      <Link href={job ? (path === "/karriere" ? "#stellen" : "#bewerben") : lp ? "#anfrage" : ERSTGESPRAECH} className="flex min-h-13 items-center justify-center rounded-full bg-red font-semibold text-white">
+    <div inert={!show} className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[translate,opacity,visibility] duration-300 ease-out-expo md:hidden ${show ? "" : "invisible translate-y-6 opacity-0"}`}>
+      <Link href={job ? (path === "/karriere" ? "#stellen" : "#bewerben") : lp ? "#anfrage" : ERSTGESPRAECH} className="pointer-events-auto flex min-h-13 items-center justify-center rounded-full bg-red font-semibold text-white shadow-[0_10px_30px_-8px_rgb(0_0_0/0.45)] ring-1 ring-white/25">
         {job ? (path === "/karriere" ? "Offene Stellen ansehen" : "Jetzt bewerben") : "Kostenloses Erstgespräch"}
       </Link>
     </div>
