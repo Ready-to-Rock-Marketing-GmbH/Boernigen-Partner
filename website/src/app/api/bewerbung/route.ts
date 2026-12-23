@@ -8,7 +8,7 @@ const TYPES = [".pdf", ".doc", ".docx", ".jpg", ".jpeg", ".png"];
 export async function POST(request: Request) {
   const fd = await request.formData().catch(() => null);
   if (!fd) return fail(400, "Ungültige Anfrage.");
-  if (fd.get("website")) return Response.json({ ok: true }); // Honeypot
+  if (fd.get("hp_feld")) return Response.json({ ok: true }); // Honeypot
   if (tooMany(request)) return fail(429, "Zu viele Anfragen.");
   const name = str(fd.get("name"), 120), email = str(fd.get("email"), 160), telefon = str(fd.get("telefon"), 40);
   if (!name || !isMail(email) || !isPhone(telefon) || !fd.get("datenschutz")) return fail(400, "Bitte alle Pflichtfelder ausfüllen.");

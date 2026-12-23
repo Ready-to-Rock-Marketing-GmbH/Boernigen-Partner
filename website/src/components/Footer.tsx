@@ -3,7 +3,7 @@ import { LEISTUNGEN_NAV } from "@/lib/nav";
 import { KANZLEI, STANDORTE } from "@/lib/site";
 import { Container } from "./ui";
 
-const a = "inline-block py-1 transition-colors hover:text-white";
+const a = "inline-block py-2 transition-colors hover:text-white sm:py-1";
 
 export function Footer() {
   return (

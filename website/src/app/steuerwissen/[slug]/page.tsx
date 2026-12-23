@@ -43,7 +43,7 @@ export default async function Page({ params }: PageProps<"/steuerwissen/[slug]">
             <div className="mt-10 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-16">
               <div>
                 <p className="font-semibold text-moss">{a.category}</p>
-                <h1 className="headline mt-3 sm:text-5xl! lg:text-6xl!"><Amp>{a.h1}</Amp></h1>
+                <h1 className="display-2 mt-3"><Amp>{a.h1}</Amp></h1>
                 <p className="mt-6 text-muted">Stand: <time dateTime={a.updated}>{dateDe(a.updated)}</time><span className="ml-5">{a.minutes} Min. Lesezeit</span></p>
               </div>
               <ArtCover slug={a.slug} className="aspect-[16/10] w-full rounded-[2rem]" />

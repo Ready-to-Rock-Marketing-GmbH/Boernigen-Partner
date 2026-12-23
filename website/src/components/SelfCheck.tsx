@@ -21,7 +21,7 @@ const A = [
 export function SelfCheck() {
   const [on, setOn] = useState<number[]>([]);
   return (
-    <div className="mt-10 grid gap-5 lg:mt-14 lg:grid-cols-[1.6fr_1fr]">
+    <div className="mt-10 grid gap-5 lg:mt-10 lg:grid-cols-[1.6fr_1fr]">
       <ul className="grid gap-3 sm:grid-cols-2">
         {P.map((t, i) => {
           const a = on.includes(i);
@@ -37,7 +37,7 @@ export function SelfCheck() {
       </ul>
       <div className="flex flex-col rounded-3xl bg-white p-7 ring-1 ring-line ring-inset sm:p-9" aria-live="polite">
         <p className="text-muted">Trifft auf mich zu</p>
-        <p className="mt-1 text-8xl leading-none font-semibold tracking-[-0.06em] tabular-nums">{on.length}<span className="text-4xl text-muted"> / {P.length}</span></p>
+        <p className="mt-1 text-6xl leading-none font-semibold tracking-[-0.06em] tabular-nums">{on.length}<span className="text-4xl text-muted"> / {P.length}</span></p>
         <p className="title mt-6 mb-8">{on.length ? A[Math.min(on.length, 3)] : "Tippen Sie an, was Sie kennen."}</p>
         <Button variant={on.length > 1 ? "red" : "ghost"} className="mt-auto w-full">Erstgespräch vereinbaren</Button>
       </div>

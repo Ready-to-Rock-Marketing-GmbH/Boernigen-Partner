@@ -27,7 +27,7 @@ export function PageHead({ crumbs, h1, lead, children, aside }: { crumbs: [strin
         <Crumbs items={crumbs} />
         <div className={`mt-10 sm:mt-16 ${aside ? "grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16" : ""}`}>
           <div>
-            <h1 className={`${/[^\s]{17,}/.test(h1) ? "headline sm:text-6xl!" : "display-2"} rise max-w-5xl`}><Amp>{h1}</Amp></h1>
+            <h1 className={`${/[^\s]{17,}/.test(h1) ? "headline" : "display-2"} rise max-w-5xl`}><Amp>{h1}</Amp></h1>
             <p className="lede rise mt-6 max-w-2xl text-ink-700" style={{ "--d": "90ms" } as React.CSSProperties}>{lead}</p>
             {children && <div className="rise mt-9" style={{ "--d": "160ms" } as React.CSSProperties}>{children}</div>}
           </div>

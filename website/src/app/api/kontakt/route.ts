@@ -5,7 +5,7 @@ import { KANZLEI } from "@/lib/site";
 export async function POST(request: Request) {
   const b = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!b || typeof b !== "object") return fail(400, "Ungültige Anfrage.");
-  if (b.website) return Response.json({ ok: true }); // Honeypot
+  if (b.hp_feld) return Response.json({ ok: true }); // Honeypot
   if (tooMany(request)) return fail(429, "Zu viele Anfragen.");
   const name = str(b.name, 120), email = str(b.email, 160), nachricht = str(b.nachricht, 4000);
   if (!name || !isMail(email) || !nachricht || b.datenschutz !== true) return fail(400, "Bitte alle Pflichtfelder ausfüllen.");

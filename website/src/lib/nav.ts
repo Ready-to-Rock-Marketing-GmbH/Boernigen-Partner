@@ -15,3 +15,10 @@ export const MAIN_NAV = [
   { href: "/karriere", t: "Karriere" },
   { href: "/kontakt", t: "Kontakt" },
 ] as const;
+
+/** Leistungen nach Anlass sortiert: So findet man sich in acht Angeboten sofort zurecht. */
+export const LEISTUNGEN_GROUPS = [
+  { t: "Jeden Monat", d: "Damit der Alltag läuft.", items: ["/leistungen/finanzbuchhaltung", "/leistungen/lohn-hr", "/leistungen/jahresabschluss-steuererklaerung"] },
+  { t: "Mit Blick nach vorn", d: "Damit Entscheidungen sitzen.", items: ["/leistungen/steuerliche-gestaltung-holding", "/leistungen/cfo-service"] },
+  { t: "Wenn sich etwas ändert", d: "Gründen, wechseln, übergeben.", items: ["/leistungen/gmbh-gruendung", "/steuerberater-wechseln", "/leistungen/unternehmensbewertung-nachfolge"] },
+] as const;

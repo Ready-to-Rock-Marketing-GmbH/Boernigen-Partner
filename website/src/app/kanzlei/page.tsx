@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import buero from "@/assets/fotos/buero.jpg";
 import empfang from "@/assets/fotos/empfang.jpg";
-import besprechung from "@/assets/fotos/partner-besprechung.jpg";
+import stehpult from "@/assets/fotos/stehpult.jpg";
 import team from "@/assets/fotos/team.jpg";
 import qub from "@/assets/siegel/qub.png";
 import umwelt from "@/assets/siegel/umweltpakt.png";
@@ -39,14 +39,14 @@ export default function Page() {
           <h1 className="display rise mt-10 sm:mt-16"><Amp>Börnigen & Partners.</Amp></h1>
           <p className="lede rise mt-7 max-w-3xl text-ink-700" style={{ "--d": "90ms" } as React.CSSProperties}>Im Namen steckt das Wichtigste: das „&“. Zwischen Ihnen und uns. Zwischen Zahlen und Menschen. Zwischen dem, was war, und dem, was Sie vorhaben.</p>
         </Container>
-        <div className="mt-12 sm:px-4 lg:mt-16"><Image src={team} alt="Das Team von Börnigen & Partners" preload placeholder="blur" sizes="100vw" className="mx-auto aspect-[1600/857] w-full max-w-[110rem] object-cover sm:rounded-t-[2.5rem]" /></div>
+        <div className="mt-12 sm:px-4 lg:mt-12"><Image src={team} alt="Das Team von Börnigen & Partners" preload placeholder="blur" sizes="100vw" className="mx-auto aspect-[1600/857] w-full max-w-[110rem] object-cover sm:rounded-t-[2.5rem]" /></div>
       </section>
 
       {[
         { id: "jan-boernigen", src: JAN, n: "Jan Börnigen", t: "Dipl.-Kfm., Steuerberater, Geschäftsführender Partner", h: "Hat selbst unterschrieben & verantwortet.", p: ["Bevor Jan Börnigen Steuerberater wurde, saß er auf der anderen Seite des Tisches. Er war Finanzchef einer Konzerneinheit, arbeitete im Controlling und leitete verantwortlich Käufe und Verkäufe von Unternehmen bei einem Medienkonzern.", "Diese Erfahrung prägt jedes Gespräch: Er fragt nicht zuerst nach Belegen, sondern danach, was Sie vorhaben."], l: ["Gestaltung und Holding", "CFO-Service und Finanzplanung", "Unternehmensbewertung, Kauf und Verkauf"] },
         { id: "petra-boernigen", src: PETRA, n: "Petra Börnigen", t: "Dipl.-Kffr., Steuerberaterin, Geschäftsführende Partnerin", h: "Zahlen im Kopf & Menschen im Blick.", p: ["Petra Börnigen verbindet Steuerberatung mit Personalthemen. Sie sorgt dafür, dass Lohn, HR-Systeme und Buchhaltung wirklich zusammenspielen.", "Dass die Kanzlei als Exzellenter Arbeitgeber ausgezeichnet ist, passt dazu. Wer sein eigenes Team gut führt, versteht auch die Fragen seiner Mandanten."], l: ["Lohn, HR und Personio", "Digitale Prozesse", "Team und Ausbildung"] },
       ].map((x, i) => (
-        <section key={x.id} id={x.id} className={`py-18 sm:py-28 ${i ? "bg-paper" : ""}`}>
+        <section key={x.id} id={x.id} className={`py-14 sm:py-20 ${i ? "bg-paper" : ""}`}>
           <Container className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
             <Reveal className={i ? "lg:order-2" : ""}><Image src={x.src} alt={`${x.n}, ${x.t}`} placeholder="blur" sizes="(min-width: 1024px) 46vw, 100vw" className="aspect-[4/5] w-full rounded-[2rem] object-cover object-[50%_10%]" /></Reveal>
             <Reveal delay={80}>
@@ -68,7 +68,7 @@ export default function Page() {
 
       <Section>
         <Head title="Ausgezeichnet & überprüfbar." />
-        <Reveal className="mt-10 lg:mt-14"><Seals /></Reveal>
+        <Reveal className="mt-10 lg:mt-10"><Seals /></Reveal>
         <div className="mt-14 grid gap-4 md:grid-cols-[1.5fr_1fr]">
           <Image src={empfang} alt="Empfang der Kanzlei mit großer Zimmerpflanze" placeholder="blur" sizes="(min-width: 768px) 58vw, 100vw" className="aspect-[4/3] w-full rounded-[2rem] object-cover object-[50%_60%]" />
           <Image src={buero} alt="Helles Büro mit Pflanzen" placeholder="blur" sizes="(min-width: 768px) 38vw, 100vw" className="aspect-[4/3] w-full rounded-[2rem] object-cover md:aspect-auto md:h-full" />
@@ -82,11 +82,11 @@ export default function Page() {
             <p className="lede mt-6 text-ink-700">Unsere Abläufe sind nahezu vollständig digital. Das spart Zeit und Papier. Die Kanzlei nimmt am Umwelt- und Klimapakt Bayern teil und ist als QuB-Betrieb zertifiziert.</p>
             <div className="mt-8 flex items-center gap-6"><Image src={umwelt} alt="Umweltpakt Bayern" className="h-24 w-auto" /><Image src={qub} alt="QuB, Qualitätsverbund umweltbewusster Betriebe" className="h-24 w-auto rounded-full" /></div>
           </Reveal>
-          <Reveal delay={80}><Image src={besprechung} alt="Besprechungsraum mit Mooswand und Kanzleilogo" placeholder="blur" sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] w-full rounded-[2rem] object-cover object-[60%_50%]" /></Reveal>
+          <Reveal delay={80}><Image src={stehpult} alt="Arbeitsplatz mit Stehpult und Pflanzen in der Kanzlei" placeholder="blur" sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] w-full rounded-[2rem] object-cover object-[60%_50%]" /></Reveal>
         </div>
       </Section>
 
-      <Section><Head title="Unterföhring & Haar." sub="Zwei Büros im Münchner Osten. Oder kein Weg: Wir arbeiten auch komplett digital mit Ihnen." /><div className="mt-10 lg:mt-14"><Standorte /></div><div className="mt-10"><TextLink href="/karriere">Teil des Teams werden</TextLink></div></Section>
+      <Section><Head title="Unterföhring & Haar." sub="Zwei Büros im Münchner Osten. Oder kein Weg: Wir arbeiten auch komplett digital mit Ihnen." /><div className="mt-10 lg:mt-10"><Standorte /></div><div className="mt-10"><TextLink href="/karriere">Teil des Teams werden</TextLink></div></Section>
       <Cta />
     </>
   );

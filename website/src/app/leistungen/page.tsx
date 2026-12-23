@@ -52,7 +52,7 @@ export default function Page() {
       </Section>
       <Section tone="paper">
         <Head title="Noch bei einer anderen Kanzlei?" sub="Der Umzug ist unsere Aufgabe. Ihr Anteil daran passt in eine Kaffeepause." />
-        <Reveal className="mt-10 lg:mt-14"><SwitchPlan /></Reveal>
+        <Reveal className="mt-10 lg:mt-10"><SwitchPlan /></Reveal>
         <div className="mt-9"><Button href="/steuerberater-wechseln" variant="ghost">Ablauf ansehen</Button></div>
       </Section>
       <Faq items={[

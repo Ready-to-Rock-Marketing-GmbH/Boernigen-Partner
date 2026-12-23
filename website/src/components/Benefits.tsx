@@ -11,7 +11,7 @@ const B: { t: string; items: [string, string][] }[] = [
 export function Benefits() {
   const [n, setN] = useState(0);
   return (
-    <div className="mt-10 lg:mt-14">
+    <div className="mt-10 lg:mt-10">
       <div role="tablist" aria-label="Vorteile" className="grid grid-cols-2 gap-1 rounded-3xl bg-white/12 p-1.5 sm:grid-cols-4 sm:rounded-full">
         {B.map((b, i) => <button key={b.t} type="button" role="tab" id={`vorteil-${i}`} aria-selected={n === i} aria-controls="vorteile" onClick={() => setN(i)} className={`min-h-13 rounded-full px-4 text-lg font-semibold tracking-[-0.01em] transition-colors ${n === i ? "bg-white text-ink" : "text-white hover:bg-white/10"}`}>{b.t}</button>)}
       </div>

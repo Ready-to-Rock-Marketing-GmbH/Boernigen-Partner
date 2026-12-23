@@ -1,21 +1,21 @@
 "use client";
 import { KANZLEI } from "@/lib/site";
 
-export const inputCls = "mt-2 block min-h-13 w-full rounded-2xl border-0 bg-paper px-4 py-3 text-base text-ink ring-1 ring-ink/15 ring-inset placeholder:text-muted/70 focus:ring-2 focus:ring-ink focus:outline-none aria-invalid:ring-2 aria-invalid:ring-red";
+export const inputCls = "mt-1.5 block min-h-12 w-full rounded-xl border-0 bg-paper px-4 py-3 text-base text-ink ring-1 ring-ink/15 ring-inset placeholder:text-muted/70 focus:ring-2 focus:ring-ink focus:outline-none aria-invalid:ring-2 aria-invalid:ring-red";
 
-export function Field({ label, name, error, optional, textarea, ...p }: { label: string; name: string; error?: boolean; optional?: boolean; textarea?: boolean } & React.InputHTMLAttributes<HTMLInputElement>) {
+export function Field({ label, name, error, optional, textarea, ...p }: { label: string; name: string; error?: boolean; optional?: boolean; textarea?: boolean; rows?: number } & React.InputHTMLAttributes<HTMLInputElement>) {
   const Tag = (textarea ? "textarea" : "input") as "input";
   return (
     <label className="block text-[0.95rem] font-semibold">
       {label}{optional && <span className="font-normal text-muted"> (freiwillig)</span>}
-      <Tag name={name} id={`f-${name}`} aria-invalid={error || undefined} aria-describedby={error ? `e-${name}` : undefined} required={!optional} {...(textarea ? { rows: 4 } : {})} {...p} className={inputCls} />
+      <Tag name={name} id={`f-${name}`} aria-invalid={error || undefined} aria-describedby={error ? `e-${name}` : undefined} required={!optional} {...(textarea ? { rows: 3 } : {})} {...(p.type === "email" ? { spellCheck: false, autoCapitalize: "none" } : {})} {...p} className={inputCls} />
       {error && <span id={`e-${name}`} className="mt-1.5 block font-medium text-red-600">Bitte ausfüllen{p.type === "email" ? ": eine gültige E-Mail-Adresse" : p.type === "tel" ? ": eine gültige Telefonnummer" : ""}.</span>}
     </label>
   );
 }
 
 /** Unsichtbares Feld gegen Spam-Bots */
-export const Trap = () => <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] size-px" />;
+export const Trap = () => <input type="text" name="hp_feld" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" aria-hidden className="absolute -left-[9999px] size-px" />;
 
 export const check = (fd: FormData, fields: string[]) =>
   fields.filter((f) => {

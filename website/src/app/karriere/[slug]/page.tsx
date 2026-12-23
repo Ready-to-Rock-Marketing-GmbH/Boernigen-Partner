@@ -47,9 +47,9 @@ export default async function Page({ params }: PageProps<"/karriere/[slug]">) {
           {[["Deine Aufgaben", j.tasks], ["Das bringst du mit", j.profile], ["Das bekommst du", j.offer]].map(([t, l]) => <div key={t as string}><h2 className="title">{t as string}</h2><CheckList items={l as string[]} className="mt-6" /></div>)}
         </div>
       </Section>
-      <section id="bewerben" className="bg-red py-18 text-white sm:py-28">
+      <section id="bewerben" className="bg-red py-14 text-white sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div><h2 className="display-2">Zwei Minuten.<br />Kein Anschreiben.</h2><p className="lede mt-6 max-w-md">Du erfüllst nicht jeden Punkt? Schreib uns trotzdem. Wir reden lieber einmal zu viel als einmal zu wenig.</p><p className="mt-8 text-lg">Lieber per E-Mail?<br /><a href={`mailto:${KANZLEI.emailKarriere}`} className="font-semibold underline underline-offset-4">{KANZLEI.emailKarriere}</a></p></div>
+          <div className="min-w-0"><h2 className="display-2">Zwei Minuten.<br />Kein Anschreiben.</h2><p className="lede mt-6 max-w-md">Du erfüllst nicht jeden Punkt? Schreib uns trotzdem. Wir reden lieber einmal zu viel als einmal zu wenig.</p><p className="mt-8 text-lg">Lieber per E-Mail?<br /><a href={`mailto:${KANZLEI.emailKarriere}`} className="font-semibold underline underline-offset-4">{KANZLEI.emailKarriere}</a></p></div>
           <ApplicationForm stelle={j.title} />
         </Container>
       </section>

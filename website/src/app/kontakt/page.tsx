@@ -22,7 +22,7 @@ export default function Page() {
       <section className="bg-paper pt-7 pb-18 sm:pb-28">
         <Container>
           <Crumbs items={[["Kontakt", "/kontakt"]]} />
-          <div className="mt-10 grid gap-12 lg:mt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+          <div className="mt-10 grid gap-12 lg:mt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
             <div>
               <h1 className="display"><Amp>Sie & wir.</Amp></h1>
               <p className="lede mt-6 max-w-lg text-ink-700">Rufen Sie an, schreiben Sie oder kommen Sie vorbei. Sie sprechen mit Menschen, nicht mit einem Callcenter.</p>
@@ -37,7 +37,7 @@ export default function Page() {
           </div>
         </Container>
       </section>
-      <Section><Head title="Zwei Türen & beide offen." sub="Bitte vereinbaren Sie vorab einen Termin, damit Zeit für Sie da ist." /><div className="mt-10 lg:mt-14"><Standorte /></div></Section>
+      <Section><Head title="Zwei Türen & beide offen." sub="Bitte vereinbaren Sie vorab einen Termin, damit Zeit für Sie da ist." /><div className="mt-10 lg:mt-10"><Standorte /></div></Section>
     </>
   );
 }

@@ -47,7 +47,7 @@ export default async function Page({ params }: PageProps<"/leistungen/[slug]">) 
 
       {/* Vorher / nachher */}
       <section className="bg-paper pb-18 sm:pb-28">
-        <div className="mx-auto max-w-[82rem] px-5 sm:px-8">
+        <div className="mx-auto max-w-[74rem] px-5 sm:px-8">
           <ul className="overflow-hidden rounded-[2rem] bg-white ring-1 ring-line">
             {s.shift.map((x) => (
               <li key={x.to} className="grid border-line not-first:border-t md:grid-cols-[1fr_auto_1.15fr] md:items-center">
@@ -63,7 +63,7 @@ export default async function Page({ params }: PageProps<"/leistungen/[slug]">) 
       {/* Grafik zum Anfassen */}
       <Section tone="moss">
         {wide ? (
-          <><Head title={s.visualHead.t} sub={s.visualHead.s} /><Reveal className="mt-10 lg:mt-14" delay={80}><V /></Reveal></>
+          <><Head title={s.visualHead.t} sub={s.visualHead.s} /><Reveal className="mt-10 lg:mt-10" delay={80}><V /></Reveal></>
         ) : (
           <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
             <Reveal className="lg:sticky lg:top-36 lg:self-start"><h2 className="headline"><Amp>{s.visualHead.t}</Amp></h2><p className="lede mt-6 text-ink-700">{s.visualHead.s}</p></Reveal>
@@ -73,17 +73,22 @@ export default async function Page({ params }: PageProps<"/leistungen/[slug]">) 
       </Section>
 
       {/* Umfang */}
-      <Section>
+      <Section tone="paper">
         <Head title="Das übernehmen wir." sub={s.answer} />
-        <dl className="mt-10 grid gap-x-12 border-t border-ink/12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-          {s.scope.map((x) => <div key={x.t} className="border-b border-ink/12 py-7 sm:py-9"><dt className="text-xl font-semibold tracking-[-0.02em]">{x.t}</dt><dd className="mt-2.5 leading-relaxed text-muted">{x.d}</dd></div>)}
-        </dl>
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-10 lg:grid-cols-3">
+          {s.scope.map((x) => (
+            <li key={x.t} className="flex gap-4 rounded-3xl bg-white p-6 ring-1 ring-line sm:flex-col sm:gap-6 sm:p-7">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-moss-50 text-moss sm:size-11"><Check className="size-5" strokeWidth={2.5} aria-hidden /></span>
+              <div><h3 className="text-xl leading-tight font-semibold tracking-[-0.02em]">{x.t}</h3><p className="mt-2 leading-relaxed text-muted">{x.d}</p></div>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* Passt es? */}
       <Section tone="ink">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-          <Reveal><h2 className="headline"><Amp>Passt das & passen wir zusammen?</Amp></h2></Reveal>
+          <Reveal><h2 className="headline"><Amp>Für wen das passt.</Amp></h2></Reveal>
           <Reveal delay={80}>
             <ul className="divide-y divide-white/15 border-y border-white/15">
               {s.fit.yes.map((t) => <li key={t} className="flex gap-5 py-6 text-xl leading-snug font-medium tracking-[-0.015em]"><Check className="size-7 shrink-0 text-moss-300" strokeWidth={2.5} aria-hidden />{t}</li>)}

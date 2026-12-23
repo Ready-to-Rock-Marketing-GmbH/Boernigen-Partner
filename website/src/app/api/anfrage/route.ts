@@ -9,7 +9,7 @@ const seen = new Set<string>();
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body || typeof body !== "object") return fail(400, "Ungültige Anfrage.");
-  if (body.website) return Response.json({ ok: true }); // Honeypot
+  if (body.hp_feld) return Response.json({ ok: true }); // Honeypot
   if (tooMany(request)) return fail(429, "Zu viele Anfragen.");
 
   const leadId = str(body.leadId, 64);

@@ -6,7 +6,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.env.BASE ?? "http://localhost:3000";
 const logo = `data:image/svg+xml;base64,${readFileSync("public/logo.svg").toString("base64")}`;
 const img = (p) => `data:image/jpeg;base64,${readFileSync(p).toString("base64")}`;
-const photos = { partner: [img("src/assets/fotos/partner-tisch.jpg"), "34% 50%"], jan: [img("src/assets/team/t18.jpg"), "50% 10%"], petra: [img("src/assets/team/t17.jpg"), "50% 10%"], team: [img("src/assets/fotos/team.jpg"), "52% 60%"] };
+const photos = { partner: [img("src/assets/fotos/team.jpg"), "50% 40%"], jan: [img("src/assets/team/t18.jpg"), "50% 10%"], petra: [img("src/assets/team/t17.jpg"), "50% 10%"], team: [img("src/assets/fotos/team.jpg"), "52% 60%"] };
 const map = { "/": ["start", "partner"], "/leistungen": ["leistungen", "partner"], "/steuerberater-wechseln": ["steuerberater-wechseln", "petra"], "/kanzlei": ["kanzlei", "team"], "/karriere": ["karriere", "team"], "/steuerwissen": ["steuerwissen", "jan"], "/kontakt": ["kontakt", "petra"], "/erstgespraech": ["erstgespraech", "partner"] };
 const xml = await (await fetch(`${BASE}/sitemap.xml`)).text();
 for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {

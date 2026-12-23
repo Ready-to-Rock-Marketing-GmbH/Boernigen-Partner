@@ -1,4 +1,5 @@
 "use client";
+import { SearchButton } from "./Search";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -21,6 +22,9 @@ export function Header() {
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
+    const wide = matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setOpen(false);
+    wide.addEventListener("change", onWide);
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -36,7 +40,7 @@ export function Header() {
       document.documentElement.style.overflow = "";
       window.removeEventListener("keydown", key);
       window.removeEventListener("pointerdown", away);
-    };
+     wide.removeEventListener("change", onWide); };
   }, [open]);
 
   const active = (href: string) => path === href || path.startsWith(`${href}/`);
@@ -82,9 +86,10 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-0.5 lg:flex xl:gap-2">
+          <SearchButton />
           <Link href="/mandanten" className={`${link} flex items-center gap-2`}>
-            <LogIn className="size-4 text-red" aria-hidden /> Mandanten
+            <LogIn className="size-4 text-red" aria-hidden /> <span className="max-xl:sr-only">Mandanten</span>
           </Link>
           <Link href={ERSTGESPRAECH} className="rounded-full bg-ink px-5 py-3 text-[0.95rem] font-semibold whitespace-nowrap text-white transition-colors hover:bg-red">
             Erstgespräch
@@ -92,6 +97,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
+          <SearchButton />
           <a href={KANZLEI.telefonHref} aria-label={`Anrufen: ${KANZLEI.telefon}`} className="flex size-12 items-center justify-center rounded-full">
             <Phone className="size-5.5" aria-hidden />
           </a>

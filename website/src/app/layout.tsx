@@ -3,6 +3,8 @@ import "@fontsource-variable/inter";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { Search } from "@/components/Search";
+import { SEARCH } from "@/lib/search";
 import { StickyCta } from "@/components/StickyCta";
 import { JsonLd } from "@/components/ui";
 import { orgLd } from "@/lib/seo";
@@ -26,6 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <a href="#inhalt" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">Zum Inhalt springen</a>
         <Header />
+        <Search items={SEARCH} />
         <main id="inhalt">{children}</main>
         <Footer />
         <StickyCta />

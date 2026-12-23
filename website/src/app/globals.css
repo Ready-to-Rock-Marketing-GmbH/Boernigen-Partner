@@ -32,7 +32,10 @@
   body { background: #fff; color: var(--color-ink); overflow-x: clip; }
   ::selection { background: var(--color-red); color: #fff; }
   :focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; border-radius: 4px; }
+  .bg-ink :focus-visible, .bg-red :focus-visible, .bg-moss :focus-visible { outline-color: #fff; }
   button, [role="tab"], summary { cursor: pointer; }
+  a, button, label, summary, [role="tab"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, dt { overflow-wrap: break-word; }
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
 }
@@ -45,35 +48,35 @@
 .amp { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--color-red); letter-spacing: -0.02em; padding-right: 0.04em; }
 
 @utility display {
-  font-size: clamp(2.65rem, 0.9rem + 7.5vw, 9rem);
-  line-height: 0.96;
+  font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.5rem);
+  line-height: 1;
   letter-spacing: -0.045em;
   font-weight: 600;
   text-wrap: balance;
 }
 @utility display-2 {
-  font-size: clamp(2.35rem, 1.4rem + 3.9vw, 4.75rem);
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem);
   line-height: 1.02;
   letter-spacing: -0.04em;
   font-weight: 600;
   text-wrap: balance;
 }
 @utility headline {
-  font-size: clamp(2rem, 1.45rem + 2.1vw, 3.4rem);
+  font-size: clamp(1.8rem, 1.45rem + 1.3vw, 2.6rem);
   line-height: 1.06;
   letter-spacing: -0.032em;
   font-weight: 600;
   text-wrap: balance;
 }
 @utility title {
-  font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
   line-height: 1.18;
   letter-spacing: -0.022em;
   font-weight: 600;
   text-wrap: balance;
 }
 @utility lede {
-  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
   line-height: 1.55;
   text-wrap: pretty;
 }
@@ -126,3 +129,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+.card-link { transition: box-shadow 0.2s, transform 0.2s; }
+@media (hover: hover) { .card-link:hover { box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.18); transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .card-link, .card-link:hover { transition: none; transform: none; } }

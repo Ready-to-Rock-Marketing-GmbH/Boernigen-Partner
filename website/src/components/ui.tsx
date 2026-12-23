@@ -4,7 +4,7 @@ import { ERSTGESPRAECH } from "@/lib/site";
 import { Reveal } from "./Reveal";
 
 export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[82rem] px-5 sm:px-8 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[74rem] px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
 /** Setzt jedes „&“ in einem Text als rotes Logo-Zeichen. */
@@ -33,7 +33,7 @@ export function Button({
   className?: string;
   arrow?: boolean;
 }) {
-  const cls = `group inline-flex min-h-13 items-center justify-center gap-3 rounded-full px-7 py-3.5 text-base font-semibold tracking-[-0.01em] transition-[background-color,box-shadow,color] duration-200 ${styles[variant]} ${className}`;
+  const cls = `group inline-flex min-h-13 items-center justify-center gap-3 rounded-full px-7 whitespace-nowrap py-3.5 text-base font-semibold tracking-[-0.01em] transition-[background-color,box-shadow,color] duration-200 ${styles[variant]} ${className}`;
   const inner = (
     <>
       {children}
@@ -69,7 +69,7 @@ export function Head({ title, sub, light, center, className = "" }: { title: str
 export function Section({ children, className = "", tone = "white", id }: { children: React.ReactNode; className?: string; tone?: "white" | "paper" | "ink" | "moss"; id?: string }) {
   const bg = { white: "", paper: "bg-paper", ink: "bg-ink text-white", moss: "bg-moss-50" }[tone];
   return (
-    <section id={id} className={`py-18 sm:py-28 lg:py-34 ${bg} ${className}`}>
+    <section id={id} className={`py-14 sm:py-20 lg:py-24 ${bg} ${className}`}>
       <Container>{children}</Container>
     </section>
   );

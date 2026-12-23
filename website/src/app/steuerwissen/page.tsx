@@ -21,7 +21,7 @@ export default function Page() {
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Blog", name: "Steuerwissen", url: `${SITE_URL}/steuerwissen`, inLanguage: "de-DE", blogPost: ARTICLES.map((a) => ({ "@type": "BlogPosting", headline: a.title, url: `${SITE_URL}/steuerwissen/${a.slug}`, datePublished: a.date, dateModified: a.updated })) }} />
       <PageHead crumbs={[["Steuerwissen", "/steuerwissen"]]} h1="Steuern & Klartext." lead="Was Unternehmer wirklich wissen wollen: Was gilt gerade, was heißt das für mich, und was sollte ich jetzt tun?" />
-      <section className="bg-paper pb-18 sm:pb-24"><div className="mx-auto max-w-[82rem] px-5 sm:px-8"><ArticleCard a={top} big /></div></section>
+      <section className="bg-paper pb-18 sm:pb-24"><div className="mx-auto max-w-[74rem] px-5 sm:px-8"><ArticleCard a={top} big /></div></section>
       <Section>
         <Head title="Alle Themen." />
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">

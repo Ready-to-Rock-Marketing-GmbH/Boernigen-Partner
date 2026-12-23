@@ -30,11 +30,11 @@ export default function Page() {
       <PageHead crumbs={[["Steuerberater wechseln", "/steuerberater-wechseln"]]} h1="Kündigen & ankommen." lead="Ein Steuerberaterwechsel klingt nach Arbeit. Die Arbeit haben wir. Sie führen ein Gespräch und leisten eine Unterschrift."><Button /></PageHead>
       <Section>
         <Head title="Wer macht was?" sub="Die ehrliche Aufteilung. Links steht wirklich alles, was wir von Ihnen brauchen." />
-        <Reveal className="mt-10 lg:mt-14"><SwitchPlan /></Reveal>
+        <Reveal className="mt-10 lg:mt-10"><SwitchPlan /></Reveal>
       </Section>
       <Section tone="moss">
         <Head title="Fünf Schritte & ein guter Start." />
-        <ol className="m-swipe mt-10 grid gap-4 md:grid-cols-5 lg:mt-14">
+        <ol className="m-swipe mt-10 grid gap-4 md:grid-cols-5 lg:mt-10">
           {STEPS.map((s, i) => (
             <li key={s.t} className="rounded-3xl bg-white p-6 ring-1 ring-line lg:p-7"><p className="text-6xl font-semibold tracking-[-0.06em] text-red">{i + 1}</p><h3 className="mt-6 text-xl font-semibold tracking-[-0.02em]">{s.t}</h3><p className="mt-2 leading-relaxed text-muted">{s.d}</p></li>
           ))}
@@ -49,7 +49,7 @@ export default function Page() {
         { q: "Gibt die alte Kanzlei alle Unterlagen heraus?", a: "Sie ist dazu grundsätzlich verpflichtet. Sind noch Honorare offen, darf sie Unterlagen unter Umständen zurückhalten. Deshalb klären wir offene Rechnungen früh." },
         { q: "Kostet der Wechsel etwas?", a: "Das Erstgespräch ist kostenlos. Ob für die Einrichtung ein Aufwand anfällt, steht vorab in Ihrem Angebot." },
       ]} />
-      <Cta title="Ein Gespräch & der Rest ist unsere Sache." />
+      <Cta title="Ein Gespräch, den Rest erledigen wir." />
     </>
   );
 }

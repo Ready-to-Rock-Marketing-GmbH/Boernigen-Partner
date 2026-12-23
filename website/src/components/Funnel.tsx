@@ -22,9 +22,25 @@ export function Funnel() {
   const total = QUESTIONS.length + 1;
   const q = QUESTIONS[step];
 
+  // Antworten überstehen ein versehentliches Neuladen oder Zurück (nur in diesem Tab, nichts wird übertragen)
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("erstgespraech") ?? "null");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- einmaliges Wiederherstellen aus dem Browser-Speicher
+      if (saved && typeof saved.step === "number" && saved.step <= QUESTIONS.length) { setAnswers(saved.answers ?? {}); setStep(saved.step); }
+    } catch { /* kein Speicher verfügbar */ }
+  }, []);
+  useEffect(() => {
+    try {
+      if (state === "done" || state === "out") sessionStorage.removeItem("erstgespraech");
+      else if (step > 0) sessionStorage.setItem("erstgespraech", JSON.stringify({ step, answers }));
+    } catch { /* kein Speicher verfügbar */ }
+  }, [step, answers, state]);
+
   // Beim Schrittwechsel Fokus auf die neue Frage, damit Tastatur und Vorlesehilfen folgen
   useEffect(() => {
     if (first.current) { first.current = false; return; }
+    if (state === "busy" || state === "fail") return;
     head.current?.focus({ preventScroll: true });
     if (window.scrollY > 120) window.scrollTo({ top: 0, behavior: "instant" });
   }, [step, state]);
@@ -54,7 +70,7 @@ export function Funnel() {
       const r = await fetch("/api/anfrage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ leadId: id.current, answers, website: fd.get("website"), nachricht: fd.get("nachricht"), consent: true, consentText: CONSENT, kontakt: Object.fromEntries([...FIELDS, "erreichbarkeit"].map((f) => [f, fd.get(f)])) }),
+        body: JSON.stringify({ leadId: id.current, answers, hp_feld: fd.get("hp_feld"), nachricht: fd.get("nachricht"), consent: true, consentText: CONSENT, kontakt: Object.fromEntries([...FIELDS, "erreichbarkeit"].map((f) => [f, fd.get(f)])) }),
       });
       setState(r.ok ? "done" : "fail");
     } catch {
