@@ -2,7 +2,7 @@ import "@fontsource/bebas-neue/latin-400.css";
 
 // Greift die Wortwolke der bisherigen Website auf: dieselben Begriffe, als ruhiges Laufband.
 const WORDS = ["Digital", "Liquiditätsplanung", "Schnell", "Problemlöser", "Controlling", "Zuverlässig", "Partner", "Lohnabrechnung", "Innovativ", "Jahresabschluss", "Effizient", "Unternehmensbewertung", "Nachhaltig", "Planer"];
-const TONE = ["text-moss", "text-moss-300", "text-ink"];
+const TONE = ["text-moss", "text-moss/75", "text-ink"];
 
 export function Wortband({ className = "" }: { className?: string }) {
   return (

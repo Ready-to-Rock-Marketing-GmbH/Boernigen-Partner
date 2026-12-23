@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import teamfoto from "@/assets/fotos/team.jpg";
 import { Wortband } from "@/components/Wortband";
 import { ArticleCard } from "@/components/ArticleCard";
@@ -10,11 +12,12 @@ import { ServiceMap } from "@/components/ServiceMap";
 import { Reveal } from "@/components/Reveal";
 import { Seals } from "@/components/Seals";
 import { SelfCheck } from "@/components/SelfCheck";
-import { Amp, Button, Container, Head, Section, TextLink } from "@/components/ui";
+import { Amp, Button, Container, Head, Lines, Section, TextLink } from "@/components/ui";
 import { GrowthPath } from "@/components/visuals/GrowthPath";
 import { SwitchPlan } from "@/components/visuals/SwitchPlan";
 import { YearBand } from "@/components/visuals/YearBand";
 import { ARTICLES } from "@/lib/articles";
+import { JOBS } from "@/lib/jobs";
 import { meta } from "@/lib/seo";
 
 export const metadata: Metadata = meta({
@@ -73,26 +76,6 @@ export default function Home() {
         <Reveal className="mt-12 lg:mt-12" delay={80}><YearBand /></Reveal>
       </Section>
 
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-20">
-          <Reveal>
-            <h2 className="headline">Zwei Partner, zwei Blickwinkel.</h2>
-            <p className="lede mt-6 text-ink-700">„Wir sagen Unternehmern, was Sache ist. Und zwar bevor die Entscheidung fällt.“</p>
-            <div className="mt-8"><TextLink href="/kanzlei">Kanzlei kennenlernen</TextLink></div>
-          </Reveal>
-          <Reveal delay={80}>
-            <dl className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-              {[["Jan Börnigen", "Dipl.-Kfm., Steuerberater", "War selbst Finanzchef und hat Unternehmenskäufe verantwortet. Kennt Ihre Seite des Tisches."], ["Petra Börnigen", "Dipl.-Kffr., Steuerberaterin", "Verantwortet Lohn und Personal. Verbindet Ihr HR-System mit der Abrechnung."]].map(([n, t, d]) => (
-                <div key={n} className="rounded-3xl bg-paper p-6 sm:p-7">
-                  <dt><strong className="block text-xl font-semibold tracking-[-0.02em]">{n}</strong><span className="text-muted">{t}</span></dt>
-                  <dd className="mt-4 leading-relaxed text-ink-700">{d}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
-      </Section>
-
       <Section tone="moss">
         <Head title="Wechseln & einfach weiterarbeiten." sub="Der häufigste Grund zu bleiben ist die Angst vor dem Aufwand. Den übernehmen wir." />
         <Reveal className="mt-10 lg:mt-10" delay={80}><SwitchPlan /></Reveal>
@@ -108,13 +91,26 @@ export default function Home() {
         <div className="mt-9"><TextLink href="/steuerwissen">Alle Artikel</TextLink></div>
       </Section>
 
-      <section className="bg-paper pt-18 sm:pt-28">
-        <Container className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
-          <h2 className="headline"><Amp>Über zwanzig Köpfe, ein fester Ansprechpartner.</Amp></h2>
-          <div><p className="lede text-muted">Ein Team, das miteinander lacht, arbeitet auch besser für Sie. Wir suchen übrigens Verstärkung.</p><div className="mt-5"><TextLink href="/karriere">Karriere bei uns</TextLink></div></div>
-        </Container>
-        <div className="mx-auto mt-10 max-w-[74rem] sm:px-8"><Image src={teamfoto} alt="Das Team von Börnigen & Partners von oben fotografiert" placeholder="blur" sizes="100vw" className="mx-auto aspect-[1600/857] w-full object-cover sm:rounded-[2rem]" /></div>
-      </section>
+      <Section tone="paper">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14">
+          <Reveal><Image src={teamfoto} alt="Das Team von Börnigen & Partners von oben fotografiert" placeholder="blur" sizes="(min-width: 1024px) 38rem, 100vw" className="aspect-[4/3] w-full rounded-[2rem] object-cover" /></Reveal>
+          <Reveal delay={90}>
+            <h2 className="headline">Über zwanzig Köpfe, ein fester Ansprechpartner.</h2>
+            <p className="lede mt-4 text-muted"><Lines>Ein Team, das miteinander lacht, arbeitet auch besser für Sie. Wir suchen Verstärkung.</Lines></p>
+            <ul className="mt-7 space-y-2">
+              {JOBS.slice(0, 3).map((j) => (
+                <li key={j.slug}>
+                  <Link href={`/karriere/${j.slug}`} className="card-link group flex items-center gap-4 rounded-2xl bg-white px-5 py-4 ring-1 ring-line">
+                    <span className="min-w-0 flex-1"><strong className="block font-semibold tracking-[-0.01em]">{j.short} <span className="font-normal text-muted">(m/w/d)</span></strong><span className="text-sm text-muted">{j.facts.umfang}</span></span>
+                    <ArrowUpRight className="size-5 shrink-0 text-ink/35 transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-red" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6"><TextLink href="/karriere">Alle {JOBS.length} offenen Stellen</TextLink></div>
+          </Reveal>
+        </div>
+      </Section>
 
       <Faq items={faqs} tone="paper" />
       <Cta />
