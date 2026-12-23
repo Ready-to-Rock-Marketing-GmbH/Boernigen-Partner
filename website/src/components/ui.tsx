@@ -73,7 +73,7 @@ export function Head({ title, sub, light, center, className = "" }: { title: str
 }
 
 export function Section({ children, className = "", tone = "white", id }: { children: React.ReactNode; className?: string; tone?: "white" | "paper" | "ink" | "moss"; id?: string }) {
-  const bg = { white: "", paper: "bg-paper", ink: "bg-ink text-white", moss: "bg-moss-50" }[tone];
+  const bg = { white: "", paper: "bg-paper", ink: "bg-ink text-white deko", moss: "bg-moss-50" }[tone];
   return (
     <section id={id} className={`py-14 sm:py-20 lg:py-24 ${bg} ${className}`}>
       <Container>{children}</Container>

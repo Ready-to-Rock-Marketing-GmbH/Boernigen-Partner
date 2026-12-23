@@ -1,3 +1,9 @@
+import pDatev from "@/assets/partner/datev.png";
+import pPersonio from "@/assets/partner/personio.png";
+import pLex from "@/assets/partner/lexoffice.png";
+import pSev from "@/assets/partner/sevdesk.png";
+import pFom from "@/assets/partner/fom.png";
+import pIu from "@/assets/partner/iu.png";
 import type { Metadata } from "next";
 import Image from "next/image";
 import buero from "@/assets/fotos/buero.jpg";
@@ -6,6 +12,7 @@ import stehpult from "@/assets/fotos/stehpult.jpg";
 import team from "@/assets/fotos/team.jpg";
 import qub from "@/assets/siegel/qub.png";
 import umwelt from "@/assets/siegel/umweltpakt.png";
+import { Wortband } from "@/components/Wortband";
 import { Cta } from "@/components/Cta";
 import { Crumbs } from "@/components/PageHead";
 import { Reveal } from "@/components/Reveal";
@@ -28,6 +35,8 @@ const VALUES = [
   { t: "Partnerschaft", d: "Wir denken mit, widersprechen auch mal und bleiben, wenn es schwierig wird." },
   { t: "Auswahl", d: "Wir nehmen nicht jedes Mandat an. Wer bei uns ist, bekommt Zeit." },
 ];
+
+const PARTNER = [[pDatev, "DATEV"], [pPersonio, "Personio"], [pLex, "lexoffice"], [pSev, "sevdesk"], [pFom, "FOM Hochschule"], [pIu, "IU Internationale Hochschule"]] as const;
 
 export default function Page() {
   return (
@@ -59,6 +68,7 @@ export default function Page() {
         </section>
       ))}
 
+      <Wortband />
       <Section tone="ink">
         <Head light title="Vier Dinge & keine Floskeln." sub="Woran Sie uns messen dürfen." />
         <dl className="mt-12 grid gap-x-12 border-t border-white/15 md:grid-cols-2">
@@ -69,6 +79,13 @@ export default function Page() {
       <Section>
         <Head title="Ausgezeichnet & überprüfbar." />
         <Reveal className="mt-10 lg:mt-10"><Seals /></Reveal>
+        <Reveal className="mt-10">
+          <h3 className="title">Partner, mit denen wir arbeiten</h3>
+          <p className="mt-2 max-w-2xl text-muted">Software, die bei Ihnen schon läuft, binden wir an. Mit zwei Hochschulen bilden wir im dualen Studium aus.</p>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {PARTNER.map(([src, alt]) => <li key={alt} className="flex h-24 items-center justify-center rounded-2xl bg-white p-5 ring-1 ring-line"><Image src={src} alt={alt} sizes="160px" className="max-h-full w-auto max-w-full object-contain" /></li>)}
+          </ul>
+        </Reveal>
         <div className="mt-14 grid gap-4 md:grid-cols-[1.5fr_1fr]">
           <Image src={empfang} alt="Empfang der Kanzlei mit großer Zimmerpflanze" placeholder="blur" sizes="(min-width: 768px) 58vw, 100vw" className="aspect-[4/3] w-full rounded-[2rem] object-cover object-[50%_60%]" />
           <Image src={buero} alt="Helles Büro mit Pflanzen" placeholder="blur" sizes="(min-width: 768px) 38vw, 100vw" className="aspect-[4/3] w-full rounded-[2rem] object-cover md:aspect-auto md:h-full" />

@@ -14,7 +14,7 @@ const SOCIAL = [
 
 export function Footer() {
   return (
-    <footer className="bg-ink pt-16 pb-10 text-[0.95rem] leading-relaxed text-white/65 sm:pt-20">
+    <footer className="licht bg-ink pt-16 pb-10 text-[0.95rem] leading-relaxed text-white/65 sm:pt-20">
       <Container>
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.5fr_1fr_1fr_1.1fr]">
           <div className="col-span-2 lg:col-span-1">

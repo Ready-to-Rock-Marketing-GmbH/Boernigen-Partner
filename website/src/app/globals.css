@@ -148,3 +148,12 @@ details[open] .faq-icon { transform: rotate(45deg); }
 
 /* Zeichnungen und gestaffelte Teile warten, bis ihr Abschnitt sichtbar ist */
 .js .reveal:not(.in) :is(.draw, .rise, .pop) { animation-play-state: paused; }
+
+/* Hintergrund: weiche Lichtflecken und zwei große, kaum sichtbare Zeichen */
+.deko, .licht { position: relative; isolation: isolate; overflow: clip; }
+.deko::before, .deko::after { position: absolute; z-index: -1; font: italic 400 clamp(15rem, 30vw, 30rem)/1 Georgia, "Times New Roman", serif; color: currentColor; opacity: 0.04; pointer-events: none; user-select: none; }
+.deko::before { content: "§"; top: -0.12em; right: -0.04em; rotate: 10deg; }
+.deko::after { content: "&"; bottom: -0.3em; left: -0.06em; rotate: -8deg; font-size: clamp(12rem, 22vw, 22rem); }
+.bg-paper:is(.deko, .licht) { background-image: radial-gradient(50rem 26rem at 82% 0%, rgb(255 255 255 / 0.95), transparent 70%), radial-gradient(40rem 22rem at 0% 100%, color-mix(in srgb, var(--color-moss) 9%, transparent), transparent 70%); }
+.bg-ink:is(.deko, .licht) { background-image: radial-gradient(60rem 30rem at 50% -8%, rgb(255 255 255 / 0.13), transparent 70%), radial-gradient(36rem 22rem at 100% 100%, color-mix(in srgb, var(--color-red) 22%, transparent), transparent 70%), radial-gradient(30rem 20rem at 0% 80%, color-mix(in srgb, var(--color-moss) 30%, transparent), transparent 70%); }
+.bg-ink.deko::before, .bg-ink.deko::after { opacity: 0.05; }

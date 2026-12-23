@@ -8,7 +8,7 @@ export function Cta({ title = "Zwanzig Minuten & Sie wissen mehr.", text = "Im k
   return (
     <section className="bg-paper py-14 sm:py-20" data-cta>
       <Container>
-        <Reveal className="grid overflow-hidden rounded-[2rem] bg-ink text-white lg:grid-cols-2 lg:rounded-[2.5rem]">
+        <Reveal className="grid overflow-hidden licht rounded-[2rem] bg-ink text-white lg:grid-cols-2 lg:rounded-[2.5rem]">
           <div className="order-2 flex flex-col justify-center p-7 py-11 sm:p-14 lg:order-1 lg:py-24">
             <h2 className="headline"><Amp>{title}</Amp></h2>
             <p className="lede mt-6 max-w-lg text-white/70">{text}</p>

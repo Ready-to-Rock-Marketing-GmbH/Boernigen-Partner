@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import teamfoto from "@/assets/fotos/team.jpg";
+import { Wortband } from "@/components/Wortband";
 import { ArticleCard } from "@/components/ArticleCard";
 import { Cta } from "@/components/Cta";
 import { Faq } from "@/components/Faq";
@@ -33,7 +34,7 @@ const faqs = [
 export default function Home() {
   return (
     <>
-      <section className="bg-paper pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16">
+      <section className="deko bg-paper pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16">
         <Container className="grid gap-12 lg:grid-cols-[1.25fr_0.85fr] lg:items-center lg:gap-16">
           <div>
             <h1 className="display font-semibold tracking-[-0.045em] text-balance"><Amp>Ihr Steuerberater & Finanzchef.</Amp></h1>
@@ -98,6 +99,7 @@ export default function Home() {
         <div className="mt-9"><TextLink href="/steuerberater-wechseln">So läuft der Wechsel ab</TextLink></div>
       </Section>
 
+      <Wortband className="bg-white" />
       <Section>
         <Head title="Steuerwissen, das man versteht." sub="Aktuelle Regeln, klare Antworten, mit Quellen. Geschrieben für Unternehmer." />
         <div className="m-swipe mt-10 grid gap-5 md:grid-cols-3 lg:mt-10">

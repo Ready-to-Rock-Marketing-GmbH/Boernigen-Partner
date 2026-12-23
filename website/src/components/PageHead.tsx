@@ -22,7 +22,7 @@ export function Crumbs({ items, light }: { items: [string, string][]; light?: bo
 
 export function PageHead({ crumbs, h1, lead, children, aside }: { crumbs: [string, string][]; h1: string; lead: string; children?: React.ReactNode; aside?: React.ReactNode }) {
   return (
-    <section className="bg-paper pt-7 pb-16 sm:pb-24">
+    <section className="deko bg-paper pt-7 pb-16 sm:pb-24">
       <Container>
         <Crumbs items={crumbs} />
         <div className={`mt-10 sm:mt-16 ${aside ? "grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16" : ""}`}>
