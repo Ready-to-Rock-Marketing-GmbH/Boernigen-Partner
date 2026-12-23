@@ -24,10 +24,10 @@ export function Benefits() {
         {B[n].items.map(([t, d], i) => {
           const Icon = ICONS[n][i];
           return (
-            <div key={t} className="rise group flex gap-4 rounded-3xl bg-white/6 p-5 ring-1 ring-white/10 transition-colors duration-300 hover:bg-white/10 sm:p-6" style={{ "--d": `${i * 55}ms` } as React.CSSProperties}>
+            <li key={t} className="rise group flex gap-4 rounded-3xl bg-white/6 p-5 ring-1 ring-white/10 transition-colors duration-300 hover:bg-white/10 sm:p-6" style={{ "--d": `${i * 55}ms` } as React.CSSProperties}>
               <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-moss-300 transition-[background-color,color,rotate] duration-300 group-hover:-rotate-6 group-hover:bg-red group-hover:text-white"><Icon className="size-5" strokeWidth={1.75} aria-hidden /></span>
               <div><h3 className="text-lg leading-tight font-semibold tracking-[-0.015em]">{t}</h3><p className="mt-1.5 leading-relaxed text-white/70"><Lines>{d}</Lines></p></div>
-            </div>
+            </li>
           );
         })}
       </ul>
