@@ -157,3 +157,15 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .bg-paper:is(.deko, .licht) { background-image: radial-gradient(50rem 26rem at 82% 0%, rgb(255 255 255 / 0.95), transparent 70%), radial-gradient(40rem 22rem at 0% 100%, color-mix(in srgb, var(--color-moss) 9%, transparent), transparent 70%); }
 .bg-ink:is(.deko, .licht) { background-image: radial-gradient(60rem 30rem at 50% -8%, rgb(255 255 255 / 0.13), transparent 70%), radial-gradient(36rem 22rem at 100% 100%, color-mix(in srgb, var(--color-red) 22%, transparent), transparent 70%), radial-gradient(30rem 20rem at 0% 80%, color-mix(in srgb, var(--color-moss) 30%, transparent), transparent 70%); }
 .bg-ink.deko::before, .bg-ink.deko::after { opacity: 0.05; }
+
+/* Schrittfolgen: Jeder Schritt wird beim Scrollen aktiv, die Linie läuft zum nächsten weiter */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .schritt { view-timeline: --schritt block; animation: schritt-ein linear both; animation-timeline: --schritt; animation-range: entry 0% cover 22%; }
+    .schritt .nr { animation: schritt-nr linear both; animation-timeline: --schritt; animation-range: cover 22% cover 32%; }
+    .schritt .linie { animation: schritt-linie linear both; animation-timeline: --schritt; animation-range: cover 32% cover 52%; }
+  }
+}
+@keyframes schritt-ein { from { opacity: 0.2; translate: 0 18px; } }
+@keyframes schritt-nr { from { background-color: var(--color-paper-200); color: var(--color-ink); scale: 0.85; } }
+@keyframes schritt-linie { from { scale: 1 0; } }

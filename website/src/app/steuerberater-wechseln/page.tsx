@@ -41,7 +41,7 @@ export default function Page() {
         <Head title="Fünf Schritte & ein guter Start." />
         <ol className="m-swipe mt-10 grid gap-4 md:grid-cols-5 lg:mt-10">
           {STEPS.map((s, i) => (
-            <li key={s.t} className="rounded-3xl bg-white p-6 ring-1 ring-line lg:p-7"><p className="text-6xl font-semibold tracking-[-0.06em] text-red">{i + 1}</p><h3 className="mt-6 text-xl font-semibold tracking-[-0.02em]">{s.t}</h3><p className="mt-2 leading-relaxed text-muted">{s.d}</p></li>
+            <Reveal as="li" key={s.t} delay={i * 120} className="rounded-3xl bg-white p-6 ring-1 ring-line lg:p-7"><p className="text-6xl font-semibold tracking-[-0.06em] text-red">{i + 1}</p><h3 className="mt-6 text-xl font-semibold tracking-[-0.02em]">{s.t}</h3><p className="mt-2 leading-relaxed text-muted">{s.d}</p></Reveal>
           ))}
         </ol>
         <div className="mt-9"><TextLink href="/steuerwissen/steuerberater-wechseln-ablauf">Ausführlich: Fristen, Kosten, Unterlagen</TextLink></div>

@@ -10,9 +10,9 @@ export function Founding() {
   return (
     <ol className="rounded-[2rem] bg-white p-6 ring-1 ring-line sm:p-9">
       {S.map(([t, d, w], i) => (
-        <li key={t} className="relative grid grid-cols-[2.75rem_1fr] gap-4 pb-8 last:pb-0">
-          {i < S.length - 1 && <span className="absolute top-11 bottom-0 left-[1.3125rem] w-0.5 bg-line" />}
-          <span className={`flex size-11 items-center justify-center rounded-full text-lg font-semibold ${i === S.length - 1 ? "bg-red text-white" : "bg-paper-200"}`}>{i + 1}</span>
+        <li key={t} className="schritt relative grid grid-cols-[2.75rem_1fr] gap-4 pb-8 last:pb-0">
+          {i < S.length - 1 && <span className="absolute top-11 bottom-0 left-[1.3125rem] w-0.5 overflow-hidden bg-line"><i className="linie absolute inset-0 origin-top bg-red" /></span>}
+          <span className={`nr relative z-10 flex size-11 items-center justify-center rounded-full text-lg font-semibold bg-red text-white`}>{i + 1}</span>
           <div className="pt-1.5">
             <h3 className="text-lg leading-snug font-semibold tracking-[-0.015em]">{t}</h3>
             <p className="mt-1 leading-relaxed text-muted">{d}</p>
