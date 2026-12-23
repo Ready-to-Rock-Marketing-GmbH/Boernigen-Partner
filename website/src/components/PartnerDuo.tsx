@@ -16,7 +16,7 @@ export function PartnerDuo({ tone = "paper", priority, className = "" }: { tone?
         <figure key={p.name} className={p.cls}>
           <div className="relative">
             <Image src={p.src} alt={`${p.name}, ${p.role.split(", ")[1]}`} sizes="(min-width: 1024px) 22rem, 46vw" preload={priority} fetchPriority={priority ? "high" : undefined} placeholder="blur" className="aspect-[4/5] w-full rounded-[1.75rem] object-cover object-[50%_12%] sm:rounded-[2.25rem]" />
-            {k === 0 && <AmpMark className={`absolute top-0 -right-1.5 z-10 size-14 translate-x-1/2 -translate-y-1/3 rounded-full ring-[6px] sm:-right-2.5 sm:size-20 ${RING[tone]}`} />}
+            {k === 0 && <AmpMark className={`schweben absolute top-0 -right-1.5 z-10 size-14 translate-x-1/2 -translate-y-1/3 rounded-full ring-[6px] sm:-right-2.5 sm:size-20 ${RING[tone]}`} />}
           </div>
           <figcaption className="mt-3 leading-snug sm:mt-4">
             <strong className="block font-semibold tracking-[-0.01em] sm:text-lg">{p.name}</strong>

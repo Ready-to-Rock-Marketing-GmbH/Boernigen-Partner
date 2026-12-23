@@ -133,3 +133,15 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .card-link { transition: box-shadow 0.2s, transform 0.2s; }
 @media (hover: hover) { .card-link:hover { box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.18); transform: translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) { .card-link, .card-link:hover { transition: none; transform: none; } }
+
+/* Bewegung: Karten reagieren auf den Zeiger, eine feine Linie zeigt den Lesefortschritt */
+.scope-card > span { transition: background-color 0.3s, color 0.3s, scale 0.3s var(--ease-out-expo); }
+@media (hover: hover) { .scope-card:hover > span { background: var(--color-moss); color: #fff; scale: 1.08; } }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; background: var(--color-red); transform-origin: 0 50%; scale: 0 1; animation: lesefortschritt linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes lesefortschritt { to { scale: 1 1; } }
+@keyframes schweben { 50% { rotate: -8deg; scale: 1.06; } }
+@media (prefers-reduced-motion: no-preference) { .schweben { animation: schweben 7s ease-in-out infinite; } }

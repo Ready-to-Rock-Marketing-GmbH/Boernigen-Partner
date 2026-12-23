@@ -76,11 +76,11 @@ export default async function Page({ params }: PageProps<"/leistungen/[slug]">) 
       <Section tone="paper">
         <Head title="Das übernehmen wir." sub={s.answer} />
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-10 lg:grid-cols-3">
-          {s.scope.map((x) => (
-            <li key={x.t} className="flex gap-4 rounded-3xl bg-white p-6 ring-1 ring-line sm:flex-col sm:gap-6 sm:p-7">
+          {s.scope.map((x, i) => (
+            <Reveal as="li" key={x.t} delay={(i % 3) * 80} className="scope-card flex gap-4 rounded-3xl bg-white p-6 ring-1 ring-line sm:flex-col sm:gap-6 sm:p-7">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-moss-50 text-moss sm:size-11"><Check className="size-5" strokeWidth={2.5} aria-hidden /></span>
               <div><h3 className="text-xl leading-tight font-semibold tracking-[-0.02em]">{x.t}</h3><p className="mt-2 leading-relaxed text-muted">{x.d}</p></div>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </Section>

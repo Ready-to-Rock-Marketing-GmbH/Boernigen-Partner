@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight, Check, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import arbeitsplatz from "@/assets/fotos/arbeitsplatz.jpg";
 import besprechung from "@/assets/fotos/besprechung.jpg";
 import headset from "@/assets/fotos/beratung-headset.jpg";
+import buero from "@/assets/fotos/buero.jpg";
+import stehpult from "@/assets/fotos/stehpult.jpg";
+import teamfoto from "@/assets/fotos/team.jpg";
+import { JobCard } from "@/components/JobCard";
 import { ApplicationForm } from "@/components/ApplicationForm";
 import { Benefits } from "@/components/Benefits";
 import { Faq } from "@/components/Faq";
@@ -28,6 +31,8 @@ const DAYS = [
   { src: arbeitsplatz, t: "Du arbeitest ohne Papier.", d: "Zwei Bildschirme, schlanke Abläufe und kein Regal voller Pendelordner.", a: "Mitarbeiterin am Arbeitsplatz mit zwei Bildschirmen", p: "40% 40%" },
   { src: besprechung, t: "Du redest mit.", d: "Neue Idee? Stell sie vor. Gute Vorschläge setzen wir um, egal von wem.", a: "Zwei Kollegen besprechen eine Auswertung am großen Bildschirm", p: "62% 40%" },
 ];
+
+const JOB_FOTOS = [[teamfoto, "50% 35%"], [headset, "30% 20%"], [arbeitsplatz, "50% 30%"], [stehpult, "60% 30%"], [buero, "50% 50%"]] as const;
 
 export default function Page() {
   return (
@@ -58,15 +63,11 @@ export default function Page() {
 
       <Section id="stellen">
         <Head title="Hier fehlst du." sub="Nichts Passendes dabei? Bewirb dich trotzdem. Gute Leute stellen wir auch ohne Anzeige ein." />
-        <ul className="mt-10 grid gap-3">
-          {JOBS.map((j) => (
-            <li key={j.slug}>
-              <Link href={`/karriere/${j.slug}`} className="card-link group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 rounded-3xl bg-paper p-5 sm:p-6 md:grid-cols-[1.5fr_1fr_auto]">
-                <h3 className="text-xl leading-tight font-semibold tracking-[-0.02em] sm:text-2xl">{j.short} <span className="whitespace-nowrap text-ink/65">(m/w/d)</span></h3>
-                <p className="col-start-1 text-muted md:col-start-2">{j.facts.umfang}<br />{j.facts.ort}</p>
-                <span className="col-start-2 row-span-2 row-start-1 flex size-11 items-center justify-center rounded-full bg-white transition-colors group-hover:bg-red group-hover:text-white md:col-start-3 md:row-span-1"><ArrowUpRight className="size-5.5" aria-hidden /></span>
-              </Link>
-            </li>
+        <ul className="mt-10 grid gap-4 lg:grid-cols-2">
+          {JOBS.map((j, i) => (
+            <Reveal as="li" key={j.slug} delay={(i % 2) * 90} className={i === 0 && JOBS.length % 2 ? "lg:col-span-2" : ""}>
+              <JobCard job={j} src={JOB_FOTOS[i % JOB_FOTOS.length][0]} pos={JOB_FOTOS[i % JOB_FOTOS.length][1]} />
+            </Reveal>
           ))}
         </ul>
       </Section>

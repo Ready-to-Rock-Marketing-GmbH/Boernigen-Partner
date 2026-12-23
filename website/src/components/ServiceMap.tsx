@@ -3,6 +3,7 @@ import { ArrowLeftRight, ArrowUpRight, ChartLine, FileCheck2, Network, ReceiptTe
 import { LEISTUNGEN_GROUPS, LEISTUNGEN_NAV } from "@/lib/nav";
 import { ERSTGESPRAECH } from "@/lib/site";
 import { Amp } from "./ui";
+import { Reveal } from "./Reveal";
 
 export const SERVICE_ICON: Record<string, LucideIcon> = {
   "/leistungen/finanzbuchhaltung": ReceiptText,
@@ -20,7 +21,7 @@ export function ServiceMap() {
   return (
     <div className="mt-10 grid gap-4 lg:mt-10 lg:grid-cols-3 lg:gap-5">
       {LEISTUNGEN_GROUPS.map((g, k) => (
-        <section key={g.t} className="flex flex-col rounded-[2rem] bg-paper p-3 sm:p-4">
+        <Reveal as="section" key={g.t} delay={k * 110} className="flex flex-col rounded-[2rem] bg-paper p-3 sm:p-4">
           <header className="px-3 pt-4 pb-5 sm:px-4 sm:pt-5">
             <h3 className="title">{g.t}</h3>
             <p className="mt-1 text-muted">{g.d}</p>
@@ -51,7 +52,7 @@ export function ServiceMap() {
               </li>
             )}
           </ul>
-        </section>
+        </Reveal>
       ))}
     </div>
   );
