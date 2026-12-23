@@ -5,6 +5,7 @@ import { PageHead } from "@/components/PageHead";
 import { Reveal } from "@/components/Reveal";
 import { SelfCheck } from "@/components/SelfCheck";
 import { Button, Head, JsonLd, Section, TextLink } from "@/components/ui";
+import { Ausblick } from "@/components/visuals/Ausblick";
 import { SwitchPlan } from "@/components/visuals/SwitchPlan";
 import { meta, serviceLd } from "@/lib/seo";
 
@@ -32,6 +33,10 @@ export default function Page() {
         <Head title="Wer macht was?" sub="Die ehrliche Aufteilung. Links steht wirklich alles, was wir von Ihnen brauchen." />
         <Reveal className="mt-10 lg:mt-10"><SwitchPlan /></Reveal>
       </Section>
+      <Section tone="paper">
+        <Head title="Das erwartet Sie nach dem Wechsel." sub="Vier Dinge, die Mandanten im ersten Jahr am häufigsten auffallen. Die Ansichten sind Beispiele." />
+        <Ausblick />
+      </Section>
       <Section tone="moss">
         <Head title="Fünf Schritte & ein guter Start." />
         <ol className="m-swipe mt-10 grid gap-4 md:grid-cols-5 lg:mt-10">
@@ -41,7 +46,7 @@ export default function Page() {
         </ol>
         <div className="mt-9"><TextLink href="/steuerwissen/steuerberater-wechseln-ablauf">Ausführlich: Fristen, Kosten, Unterlagen</TextLink></div>
       </Section>
-      <Section tone="paper"><Head title="Zeit für einen Wechsel?" sub="Tippen Sie an, was auf Ihre jetzige Betreuung zutrifft." /><SelfCheck /></Section>
+      <Section><Head title="Zeit für einen Wechsel?" sub="Tippen Sie an, was auf Ihre jetzige Betreuung zutrifft." /><SelfCheck /></Section>
       <Faq items={[
         { q: "Welche Kündigungsfrist gilt beim Steuerberater?", a: "Das steht in Ihrem Vertrag. Fehlt eine Regelung, können Mandate nach § 627 BGB in vielen Fällen jederzeit gekündigt werden. Bei Dauermandaten mit festem Honorar können andere Fristen gelten. Wir schauen in Ihren Vertrag." },
         { q: "Kann ich mitten im Jahr wechseln?", a: "Ja. Buchhaltung und Lohnkonten lassen sich zu jedem Monatsanfang übernehmen. Zum Jahreswechsel ist es besonders einfach, notwendig ist er nicht." },

@@ -20,7 +20,7 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-white.svg" alt="Börnigen & Partners Steuerberater" width={190} height={46} className="h-11 w-auto" />
-            <p className="mt-6 max-w-xs">Steuerberatung für Unternehmer im Raum München, die wachsen. Digital, schnell und auf Augenhöhe.</p>
+            <p className="mt-6 max-w-xs">Steuerberatung für Unternehmer, die wachsen. Digital, schnell und auf Augenhöhe.</p>
             <p className="mt-6">
               <a href={KANZLEI.telefonHref} className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap text-white">{KANZLEI.telefon}</a><br />
               <a href={`mailto:${KANZLEI.email}`} className={a}>{KANZLEI.email}</a>

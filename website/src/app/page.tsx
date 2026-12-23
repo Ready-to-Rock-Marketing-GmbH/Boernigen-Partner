@@ -38,7 +38,7 @@ export default function Home() {
           <div>
             <h1 className="display font-semibold tracking-[-0.045em] text-balance"><Amp>Ihr Steuerberater & Finanzchef.</Amp></h1>
             <p className="lede rise mt-6 max-w-xl text-ink-700 sm:mt-8" style={{ "--d": "90ms" } as React.CSSProperties}>
-              Für Unternehmer im Raum München, die wachsen. Wir planen Ihre Steuern, bevor sie anfallen, und bringen Lohn und Buchhaltung in einen digitalen Fluss.
+              Für Unternehmer, die wachsen. Wir planen Ihre Steuern, bevor sie anfallen, und bringen Lohn und Buchhaltung in einen digitalen Fluss.
             </p>
             <div className="rise mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row" style={{ "--d": "160ms" } as React.CSSProperties}>
               <Button />

@@ -145,3 +145,6 @@ details[open] .faq-icon { transform: rotate(45deg); }
 @keyframes lesefortschritt { to { scale: 1 1; } }
 @keyframes schweben { 50% { rotate: -8deg; scale: 1.06; } }
 @media (prefers-reduced-motion: no-preference) { .schweben { animation: schweben 7s ease-in-out infinite; } }
+
+/* Zeichnungen und gestaffelte Teile warten, bis ihr Abschnitt sichtbar ist */
+.js .reveal:not(.in) :is(.draw, .rise, .pop) { animation-play-state: paused; }
