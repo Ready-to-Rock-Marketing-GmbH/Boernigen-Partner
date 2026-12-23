@@ -1,5 +1,7 @@
 /** Stammdaten der Kanzlei – einzige Stelle, an der Adresse, Telefon und Links gepflegt werden. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.bup-steuerberater.de").replace(/\/$/, "");
+/** Ohne eigene Angabe gilt die Adresse, unter der Vercel die Seite gerade ausliefert (z. B. die Vorschau-Domain). */
+const VERCEL_URL = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (VERCEL_URL ? `https://${VERCEL_URL}` : "https://www.bup-steuerberater.de")).replace(/\/$/, "");
 
 /** Suchmaschinen erst zulassen, wenn die Seite auf der echten Domain live ist (NEXT_PUBLIC_INDEX=true). */
 export const INDEXABLE = process.env.NEXT_PUBLIC_INDEX === "true";
