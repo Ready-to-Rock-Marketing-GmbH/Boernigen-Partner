@@ -6,7 +6,6 @@ import { KANZLEI } from "@/lib/site";
 import { AmpMark } from "./visuals/AmpMark";
 import { Failed, Field, Trap, check, focusFirst } from "./form";
 
-const EXP = ["Einstieg", "1 bis 3 Jahre", "4 bis 7 Jahre", "Über 7 Jahre"];
 const MAX = 4 * 1024 * 1024;
 
 export function ApplicationForm({ stelle }: { stelle: string }) {
@@ -19,7 +18,6 @@ export function ApplicationForm({ stelle }: { stelle: string }) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const bad = check(fd, ["name", "email", "telefon"]);
-    if (!fd.get("erfahrung")) bad.push("erfahrung");
     if (!fd.get("datenschutz")) bad.push("datenschutz");
     const f = fd.get("lebenslauf") as File | null;
     if (f && f.size > MAX) bad.push("lebenslauf");
@@ -53,13 +51,6 @@ export function ApplicationForm({ stelle }: { stelle: string }) {
         <Field label="E-Mail" name="email" type="email" autoComplete="email" error={err.includes("email")} />
         <Field label="Telefon" name="telefon" type="tel" autoComplete="tel" error={err.includes("telefon")} />
       </div>
-      <fieldset>
-        <legend className="text-[0.95rem] font-semibold">Berufserfahrung</legend>
-        <div className={`mt-2 grid grid-cols-2 gap-2 rounded-2xl sm:grid-cols-4 ${err.includes("erfahrung") ? "p-1 ring-2 ring-red" : ""}`}>
-          {EXP.map((x, i) => <label key={x} className="flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-paper px-2 text-center text-[0.95rem] font-medium whitespace-nowrap transition-colors hover:bg-paper-200 has-checked:hover:bg-ink ring-1 ring-ink/15 ring-inset has-checked:bg-ink has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-red"><input type="radio" name="erfahrung" value={x} id={i ? undefined : "f-erfahrung"} className="sr-only" />{x}</label>)}
-        </div>
-        {err.includes("erfahrung") && <p className="mt-1.5 text-[0.95rem] font-medium text-red-600">Bitte auswählen.</p>}
-      </fieldset>
       <div>
         <label className={`flex min-h-13 cursor-pointer items-center gap-3 rounded-2xl border-2 border-dashed px-4 py-2 transition-colors hover:bg-paper has-focus-visible:outline-2 has-focus-visible:outline-red ${err.includes("lebenslauf") ? "border-red" : "border-ink/20"}`}>
           <Paperclip className="size-5 shrink-0 text-red" aria-hidden />

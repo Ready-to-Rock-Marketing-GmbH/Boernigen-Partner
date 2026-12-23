@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check } from "lucide-react";
-import { Button } from "./ui";
+import { Button, Lines } from "./ui";
 
 const P = [
   "Von der Kanzlei kommt nie ein Vorschlag.",
@@ -29,7 +29,7 @@ export function SelfCheck() {
             <li key={t}>
               <button type="button" aria-pressed={a} onClick={() => setOn(a ? on.filter((x) => x !== i) : [...on, i])} className={`flex h-full min-h-22 w-full items-center gap-4 rounded-3xl px-5 py-4 text-left text-lg leading-snug font-medium tracking-[-0.01em] transition-colors duration-200 sm:min-h-32 sm:px-7 ${a ? "bg-ink text-white" : "bg-white ring-1 ring-line ring-inset hover:bg-paper-200"}`}>
                 <span className={`flex size-7 shrink-0 items-center justify-center rounded-full transition-colors ${a ? "bg-red" : "ring-2 ring-ink/20 ring-inset"}`}>{a && <Check className="size-4" strokeWidth={3.5} aria-hidden />}</span>
-                {t}
+                <span><Lines>{t}</Lines></span>
               </button>
             </li>
           );

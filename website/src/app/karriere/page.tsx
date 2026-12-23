@@ -63,9 +63,9 @@ export default function Page() {
 
       <Section id="stellen">
         <Head title="Hier fehlst du." sub="Nichts Passendes dabei? Bewirb dich trotzdem. Gute Leute stellen wir auch ohne Anzeige ein." />
-        <ul className="mt-10 grid gap-4 lg:grid-cols-2">
+        <ul className="mt-10 grid gap-4">
           {JOBS.map((j, i) => (
-            <Reveal as="li" key={j.slug} delay={(i % 2) * 90} className={i === 0 && JOBS.length % 2 ? "lg:col-span-2" : ""}>
+            <Reveal as="li" key={j.slug} >
               <JobCard job={j} src={JOB_FOTOS[i % JOB_FOTOS.length][0]} pos={JOB_FOTOS[i % JOB_FOTOS.length][1]} />
             </Reveal>
           ))}

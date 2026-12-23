@@ -27,7 +27,7 @@ export async function POST(request: Request) {
       subject: `Neue Bewerbung: ${stelle}, ${name}`.replace(/[\r\n]+/g, " "),
       replyTo: email,
       attachments,
-      html: `<h2 style="font-family:Arial,sans-serif;color:#1d1b1c">Neue Bewerbung über die Website</h2>${table([["Stelle", stelle], ["Name", name], ["E-Mail", email], ["Telefon", telefon], ["Berufserfahrung", str(fd.get("erfahrung"), 60)], ["Nachricht", str(fd.get("nachricht"), 3000)], ["Lebenslauf", attachments[0]?.filename ?? "nicht angehängt"]])}`,
+      html: `<h2 style="font-family:Arial,sans-serif;color:#1d1b1c">Neue Bewerbung über die Website</h2>${table([["Stelle", stelle], ["Name", name], ["E-Mail", email], ["Telefon", telefon], ["Nachricht", str(fd.get("nachricht"), 3000)], ["Lebenslauf", attachments[0]?.filename ?? "nicht angehängt"]])}`,
     });
     return Response.json({ ok: true });
   } catch (e) {

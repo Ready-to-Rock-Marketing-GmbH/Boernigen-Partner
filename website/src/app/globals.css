@@ -78,7 +78,7 @@
 @utility lede {
   font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
   line-height: 1.55;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* Einblenden beim Scrollen. Ohne JavaScript bleibt alles sichtbar (html.js setzt das Layout). */
