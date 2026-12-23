@@ -11,6 +11,7 @@ import { Amp, Container } from "./ui";
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false); // Mobilmenü
+  const [sub, setSub] = useState(false); // Leistungen im Mobilmenü aufgeklappt
   const [mega, setMega] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
   const [lastPath, setLastPath] = useState(path);
@@ -110,15 +111,22 @@ export function Header() {
       {open && (
         <nav id="menue-mobil" aria-label="Mobile Navigation" className="fixed inset-x-0 top-18 bottom-0 overflow-y-auto overscroll-contain border-t border-line bg-white lg:hidden">
           <Container className="flex min-h-full flex-col pt-6 pb-8">
-            <Link href="/leistungen" className="text-3xl font-semibold tracking-[-0.035em]">Leistungen</Link>
-            <ul className="mt-3 border-l-2 border-red pl-4">
-              {LEISTUNGEN_NAV.map((n) => (
-                <li key={n.href}><Link href={n.href} className="block py-2 text-[1.0625rem] text-ink-700"><Amp>{n.t}</Amp></Link></li>
-              ))}
-            </ul>
-            <ul className="mt-5">
+            <ul className="divide-y divide-line border-y border-line">
+              <li>
+                <button type="button" aria-expanded={sub} aria-controls="menue-leistungen-mobil" onClick={() => setSub(!sub)} className="flex min-h-14 w-full items-center justify-between text-left text-xl font-semibold tracking-[-0.02em]">
+                  Leistungen<ChevronDown className={`size-5 transition-transform duration-200 ${sub ? "rotate-180" : ""}`} aria-hidden />
+                </button>
+                {sub && (
+                  <ul id="menue-leistungen-mobil" className="mb-4 border-l-2 border-red pl-4">
+                    <li><Link href="/leistungen" className="block py-2 font-semibold">Alle Leistungen</Link></li>
+                    {LEISTUNGEN_NAV.map((n) => (
+                      <li key={n.href}><Link href={n.href} className="block py-2 text-ink-700"><Amp>{n.t}</Amp></Link></li>
+                    ))}
+                  </ul>
+                )}
+              </li>
               {[...MAIN_NAV, { href: "/mandanten", t: "Für Mandanten" }].map((n) => (
-                <li key={n.href}><Link href={n.href} className="block py-2 text-3xl font-semibold tracking-[-0.035em]">{n.t}</Link></li>
+                <li key={n.href}><Link href={n.href} className="flex min-h-14 items-center text-xl font-semibold tracking-[-0.02em]">{n.t}</Link></li>
               ))}
             </ul>
             <div className="mt-auto pt-8">

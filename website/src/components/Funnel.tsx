@@ -10,7 +10,7 @@ const CONSENT = "Ich habe die Datenschutzerklärung gelesen und bin einverstande
 const TIMES = ["Vormittags", "Mittags", "Nachmittags", "Egal"];
 const FIELDS = ["vorname", "nachname", "firma", "email", "telefon"];
 
-export function Funnel() {
+export function Funnel({ embedded }: { embedded?: boolean } = {}) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [err, setErr] = useState<string[]>([]);
@@ -42,8 +42,12 @@ export function Funnel() {
     if (first.current) { first.current = false; return; }
     if (state === "busy" || state === "fail") return;
     head.current?.focus({ preventScroll: true });
-    if (window.scrollY > 120) window.scrollTo({ top: 0, behavior: "instant" });
-  }, [step, state]);
+    if (embedded) {
+      // Eingebettet in einer Seite: nur nachführen, wenn der Kopf der Karte aus dem Bild gerutscht ist
+      const card = head.current?.closest("[data-funnel]");
+      if (card && card.getBoundingClientRect().top < 70) window.scrollTo({ top: window.scrollY + card.getBoundingClientRect().top - 90, behavior: "instant" });
+    } else if (window.scrollY > 120) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [step, state, embedded]);
 
   function pick(v: string) {
     if (q.multi) {
@@ -78,10 +82,10 @@ export function Funnel() {
     }
   }
 
-  const box = "rounded-[2rem] bg-white p-6 ring-1 ring-line sm:p-11";
+  const box = `rounded-[2rem] bg-white p-6 text-ink ring-1 ring-line ${embedded ? "sm:p-8" : "sm:p-11"}`;
   if (state === "done")
     return (
-      <div role="status" className={box}>
+      <div role="status" data-funnel data-cta className={box}>
         <AmpMark className="size-18" />
         <h2 ref={head} tabIndex={-1} className="headline mt-7 outline-none">Danke, {name}!</h2>
         <p className="lede mt-4 text-muted">Ihre Anfrage ist angekommen. Wir melden uns persönlich bei Ihnen und stimmen einen Termin ab.</p>
@@ -90,7 +94,7 @@ export function Funnel() {
     );
   if (state === "out")
     return (
-      <div className={box}>
+      <div data-funnel data-cta className={box}>
         <h2 ref={head} tabIndex={-1} className="headline outline-none">Wir sind ehrlich zu Ihnen.</h2>
         <p className="lede mt-5 text-muted">Nach Ihren Angaben sind wir gerade nicht die passende Kanzlei. Unser Angebot ist auf Unternehmen ab 500.000 € Umsatz in bestimmten Rechtsformen und Branchen zugeschnitten.</p>
         <p className="mt-5 text-lg leading-relaxed">Der <a href="https://www.dstv.de" target="_blank" rel="noopener noreferrer" className="font-semibold underline">Deutsche Steuerberaterverband</a> hilft bei der Suche nach einer Kanzlei in Ihrer Nähe.</p>
@@ -99,7 +103,7 @@ export function Funnel() {
     );
 
   return (
-    <div className={box}>
+    <div data-funnel data-cta className={box}>
       <div className="flex items-center gap-5">
         <button type="button" onClick={() => setStep(Math.max(0, step - 1))} disabled={!step || state === "busy"} aria-label="Zurück" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-paper transition-opacity disabled:opacity-30"><ArrowLeft className="size-5" aria-hidden /></button>
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-paper-200" role="progressbar" aria-valuenow={step + 1} aria-valuemin={1} aria-valuemax={total} aria-label="Fortschritt"><div className="h-full origin-left rounded-full bg-red transition-transform duration-500 ease-out-expo" style={{ transform: `scaleX(${(step + 1) / total})` }} /></div>
@@ -110,18 +114,18 @@ export function Funnel() {
         <div key={q.id} className="rise mt-9">
           <h2 ref={head} tabIndex={-1} className="title outline-none sm:text-3xl">{q.title}</h2>
           {q.subtitle && <p className="mt-2 text-lg text-muted">{q.subtitle}</p>}
-          <div className={`mt-7 grid gap-2.5 ${q.options.length > 6 ? "sm:grid-cols-2" : ""}`}>
+          <div className="@container mt-7"><div className={`grid gap-2.5 ${q.options.length > 6 ? "@xl:grid-cols-2" : ""}`}>
             {q.options.map((o) => {
               const a = answers[q.id];
               const on = Array.isArray(a) ? a.includes(o.value) : a === o.value;
               return (
-                <button key={o.value} type="button" aria-pressed={on} onClick={() => pick(o.value)} className={`flex min-h-15 items-center gap-4 rounded-2xl px-5 py-3 text-left text-[1.0625rem] leading-snug font-medium transition-colors ${on ? "bg-ink text-white" : "bg-paper hover:bg-paper-200"}`}>
+                <button key={o.value} type="button" aria-pressed={on} onClick={() => pick(o.value)} className={`flex min-h-15 min-w-0 items-center gap-4 rounded-2xl px-5 py-3 text-left text-[1.0625rem] leading-snug font-medium transition-colors ${on ? "bg-ink text-white" : "bg-paper hover:bg-paper-200"}`}>
                   <span className={`flex size-6 shrink-0 items-center justify-center ${q.multi ? "rounded-lg" : "rounded-full"} ${on ? "bg-red" : "ring-2 ring-ink/20 ring-inset"}`}>{on && <Check className="size-4" strokeWidth={3.5} aria-hidden />}</span>
-                  {o.label}
+                  <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{o.label}</span>
                 </button>
               );
             })}
-          </div>
+          </div></div>
           {q.multi && <button type="button" onClick={() => setStep(step + 1)} className="mt-7 min-h-14 w-full rounded-full bg-red px-7 text-lg font-semibold text-white transition-colors hover:bg-red-600">{(answers[q.id] as string[] | undefined)?.length ? "Weiter" : "Überspringen"}</button>}
         </div>
       ) : (

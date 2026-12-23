@@ -6,15 +6,22 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import { ArticleCard } from "@/components/ArticleCard";
 import { Cta } from "@/components/Cta";
 import { Faq } from "@/components/Faq";
-import { PageHead } from "@/components/PageHead";
+import { LpHero } from "@/components/LpHero";
 import { Reveal } from "@/components/Reveal";
-import { Amp, Button, Head, JsonLd, Section } from "@/components/ui";
+import { Schritte } from "@/components/Schritte";
+import { Amp, Button, CheckList, Head, JsonLd, Section } from "@/components/ui";
 import { AmpMark } from "@/components/visuals/AmpMark";
 import { VISUALS } from "@/components/visuals";
 import { article } from "@/lib/articles";
 import { meta, serviceLd } from "@/lib/seo";
 import { SERVICES, service } from "@/lib/services";
 import { JAN, PETRA } from "@/lib/team";
+
+const START = [
+  { t: "Erstgespräch", d: "Zwanzig Minuten, kostenlos. Sie schildern Ihre Situation, wir sagen ehrlich, ob und wie wir helfen können." },
+  { t: "Angebot", d: "Sie bekommen Umfang, Ablauf und Honorar schriftlich. Entscheiden Sie in Ruhe." },
+  { t: "Start", d: "Wir richten Ihre Zugänge ein, übernehmen die Daten und klären offene Fristen." },
+];
 
 export const dynamicParams = false;
 export const generateStaticParams = () => SERVICES.map(({ slug }) => ({ slug }));
@@ -34,19 +41,10 @@ export default async function Page({ params }: PageProps<"/leistungen/[slug]">) 
   return (
     <>
       <JsonLd data={serviceLd(s.name, s.answer, `/leistungen/${s.slug}`)} />
-      <PageHead crumbs={[["Leistungen", "/leistungen"], [s.name, `/leistungen/${s.slug}`]]} h1={s.h1} lead={s.lead}
-        aside={
-          <figure className="rise relative hidden justify-self-end lg:block" style={{ "--d": "120ms" } as React.CSSProperties}>
-            <Image src={petra ? PETRA : JAN} alt={petra ? "Petra Börnigen, Steuerberaterin" : "Jan Börnigen, Steuerberater"} sizes="26rem" className="aspect-[4/5] w-[24rem] rounded-[2.5rem] object-cover object-[50%_12%] xl:w-[26rem]" />
-            <AmpMark className="absolute -bottom-6 -left-10 size-24 rounded-full ring-8 ring-paper" />
-            <figcaption className="mt-4 pl-18 text-muted"><strong className="font-semibold text-ink">{petra ? "Petra Börnigen" : "Jan Börnigen"}</strong><br />{petra ? "Dipl.-Kffr., Steuerberaterin" : "Dipl.-Kfm., Steuerberater"}</figcaption>
-          </figure>
-        }>
-        <Button />
-      </PageHead>
+      <LpHero crumbs={[["Leistungen", "/leistungen"], [s.name, `/leistungen/${s.slug}`]]} h1={<Amp>{s.h1}</Amp>} lead={s.lead} />
 
       {/* Vorher / nachher */}
-      <section className="bg-paper pb-18 sm:pb-28">
+      <section className="bg-paper py-14 sm:py-20">
         <div className="mx-auto max-w-[74rem] px-5 sm:px-8">
           <ul className="overflow-hidden rounded-[2rem] bg-white ring-1 ring-line">
             {s.shift.map((x) => (
@@ -83,6 +81,29 @@ export default async function Page({ params }: PageProps<"/leistungen/[slug]">) 
             </Reveal>
           ))}
         </ul>
+        <div className="mt-10"><Button href="#anfrage">Erstgespräch anfragen</Button></div>
+      </Section>
+
+      {/* Ablauf */}
+      <Section>
+        <Head title="So starten wir." sub="Drei Schritte. Ihr Tagesgeschäft läuft in dieser Zeit normal weiter." />
+        <Schritte items={START} />
+      </Section>
+
+      {/* Ansprechpartner */}
+      <Section tone="paper">
+        <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16">
+          <Reveal className="relative mx-auto w-full max-w-xs lg:mx-0 lg:w-80">
+            <Image src={petra ? PETRA : JAN} alt={petra ? "Petra Börnigen, Steuerberaterin" : "Jan Börnigen, Steuerberater"} sizes="20rem" className="aspect-[4/5] w-full rounded-[2rem] object-cover object-[50%_12%]" />
+            <AmpMark className="absolute -right-5 -bottom-5 size-20 rounded-full ring-8 ring-paper" />
+          </Reveal>
+          <Reveal delay={90}>
+            <h2 className="headline">Ihr Gesprächspartner: {petra ? "Petra" : "Jan"} Börnigen.</h2>
+            <p className="lede mt-4 max-w-2xl text-muted">{petra ? "Diplom-Kauffrau und Steuerberaterin. Petra Börnigen verbindet Steuerberatung mit Personalthemen und sorgt dafür, dass Lohn, HR-Systeme und Buchhaltung wirklich zusammenspielen." : "Diplom-Kaufmann und Steuerberater. Bevor Jan Börnigen Steuerberater wurde, war er Finanzchef einer Konzerneinheit und leitete Käufe und Verkäufe von Unternehmen bei einem Medienkonzern."}</p>
+            <CheckList className="mt-7" items={["DATEV Digitale Kanzlei, fünf Jahre in Folge", "Personio Expert Partner und HRworks Partner", "Über zwanzig Köpfe, ein fester Ansprechpartner"]} />
+            <div className="mt-8"><Button href="#anfrage">Erstgespräch anfragen</Button></div>
+          </Reveal>
+        </div>
       </Section>
 
       {/* Passt es? */}
